@@ -104,7 +104,7 @@ function basicSetup(extra?: any) {
   const transform = struct.transform
 
   let idmap = transform(
-    ['table01','table02','table03','base01','base02','base03'],
+    ['table01','table02','table03','bas01','bas02','bas03'],
     {
       '`$PACK`': ['', {
         '`$KEY`': '`$COPY`',

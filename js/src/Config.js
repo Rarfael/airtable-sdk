@@ -40,7 +40,8 @@ class Config {
      test:     {
       "options": {
         "active": false
-      }
+      },
+      "transport": "base"
     },
 
   }
@@ -433,7 +434,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "base"
+            "bas"
           ]
         ]
       }

@@ -37,6 +37,7 @@ def make_config():
         "options": {
           "active": False,
         },
+        "transport": "base",
       },
         },
         "options": {
@@ -410,7 +411,7 @@ def make_config():
         "relations": {
           "ancestors": [
             [
-              "base",
+              "bas",
             ],
           ],
         },

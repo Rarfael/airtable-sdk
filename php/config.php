@@ -42,6 +42,7 @@ class AirtableConfig
           'options' => [
             'active' => false,
           ],
+          'transport' => 'base',
         ],
             ],
             "options" => [
@@ -415,7 +416,7 @@ class AirtableConfig
           'relations' => [
             'ancestors' => [
               [
-                'base',
+                'bas',
               ],
             ],
           ],

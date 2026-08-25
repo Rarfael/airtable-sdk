@@ -19,9 +19,20 @@ class Config {
     return fi
   }
 
+  // False for a feature added at runtime via options.extend (station's
+  // adopt path) - the constructor uses this to skip makeFeature for names
+  // no generated class backs.
+  hasFeature(this: any, fn: string) {
+    return null != FEATURE_CLASS[fn]
+  }
+
 
   main = {
     name: 'Airtable',
+        slug: "airtable",
+    version: "0.0.1",
+    target: "ts",
+
   }
 
 
@@ -29,7 +40,8 @@ class Config {
      test:     {
       "options": {
         "active": false
-      }
+      },
+      "transport": "base"
     },
 
   }
@@ -422,7 +434,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "base"
+            "bas"
           ]
         ]
       }

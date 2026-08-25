@@ -124,7 +124,7 @@ function table_basic_setup(extra)
 
   -- Generate idmap via transform.
   local idmap = vs.transform(
-    { "table01", "table02", "table03", "base01", "base02", "base03" },
+    { "table01", "table02", "table03", "bas01", "bas02", "bas03", "base01" },
     {
       ["`$PACK`"] = { "", {
         ["`$KEY`"] = "`$COPY`",
