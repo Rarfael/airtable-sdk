@@ -1,15 +1,6 @@
 {
-  "NAME": "AIRTABLE",
-  "Name": "Airtable",
   "def": "airtable-openapi.json",
   "main": {
-    "api": {
-      "entity": {},
-      "guide": {}
-    },
-    "custom": {
-      "plurals": {}
-    },
     "def": {
       "desc": ""
     },
@@ -1291,8 +1282,5 @@
     }
   },
   "name": "airtable",
-  "name-": "airtable",
-  "name_": "airtable",
-  "name__orig": "airtable",
   "origin": "voxgig-sdk"
 }
