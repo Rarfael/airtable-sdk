@@ -119,7 +119,7 @@ main: kit: entity: table: {
   relations: {
     ancestors: [
       [
-        "base"
+        "bas"
       ]
     ]
   }

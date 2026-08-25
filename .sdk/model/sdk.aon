@@ -10,11 +10,6 @@ origin: 'voxgig-sdk'
 def: 'airtable-openapi.json'
 
 
-# "bases" depluralizes ambiguously (cf. "gases"->"gas" vs "bases"->"base");
-# the generic rule guesses "bas". Documented per-model override.
-main: custom: plurals: bases: 'base'
-
-
 # API Information
 @"api/api-info.aon"
 
@@ -39,8 +34,8 @@ main: custom: plurals: bases: 'base'
 @"flow/flow-index.aon"
 
 
-# Seneca provider plugin generates out-of-tree into the sibling repo.
-main: kit: target: 'seneca-provider': output: {
-  path: '../../seneca/airtable-provider'
-  sdkrel: '../../voxgig-sdk/airtable-sdk'
-}
+# Project overlay — user-owned, created once and never overwritten.
+#
+# LAST, deliberately: it may refine main.kit.target.<t>, and a target can only
+# be refined after target-index.aon has defined it.
+@"project.aon"
