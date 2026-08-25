@@ -44,7 +44,8 @@ class CreateRecordEntity extends AirtableEntityBase<CreateRecord> {
     const {
       makeContext,
       done,
-      error,
+      // The registry name is `makeError`; `error` is the local alias.
+      makeError: error,
       featureHook,
       makePoint,
       makeRequest,
