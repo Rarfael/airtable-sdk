@@ -38,16 +38,20 @@ main: kit: entity: create_record: {
           }
           method: "POST"
           orig: "/{baseId}/{tableId}"
-          parts: [
-            "{base_id}"
-            "{table_id}"
-          ]
           rename: {
             param: {
               baseId: "base_id"
               tableId: "table_id"
             }
           }
+          segments: [
+            {
+              var: "base_id"
+            }
+            {
+              var: "table_id"
+            }
+          ]
           select: {
             exist: [
               "base_id"

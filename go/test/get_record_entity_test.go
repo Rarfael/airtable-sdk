@@ -50,7 +50,7 @@ func TestGetRecordEntity(t *testing.T) {
 		client := setup.client
 
 		// Bootstrap entity data from existing test data (no create step in flow).
-		getRecordRef01DataRaw := vs.Items(core.ToMapAny(vs.GetPath("existing.get_record", setup.data)))
+		getRecordRef01DataRaw := vs.Items(core.ToMapAny(vs.GetPath(setup.data, "existing.get_record")))
 		var getRecordRef01Data map[string]any
 		if len(getRecordRef01DataRaw) > 0 {
 			getRecordRef01Data = core.ToMapAny(getRecordRef01DataRaw[0][1])
@@ -61,13 +61,19 @@ func TestGetRecordEntity(t *testing.T) {
 
 		// LOAD
 		getRecordRef01Ent := client.GetRecord(nil)
-		getRecordRef01MatchDt0 := map[string]any{}
+		getRecordRef01MatchDt0 := map[string]any{
+			"id": getRecordRef01Data["id"],
+		}
 		getRecordRef01DataDt0Loaded, err := getRecordRef01Ent.Load(getRecordRef01MatchDt0, nil)
 		if err != nil {
 			t.Fatalf("load failed: %v", err)
 		}
-		if getRecordRef01DataDt0Loaded == nil {
-			t.Fatal("expected load result to be non-nil")
+		getRecordRef01DataDt0LoadResult := core.ToMapAny(entityData(getRecordRef01DataDt0Loaded))
+		if getRecordRef01DataDt0LoadResult == nil {
+			t.Fatal("expected load result to be a map")
+		}
+		if getRecordRef01DataDt0LoadResult["id"] != getRecordRef01Data["id"] {
+			t.Fatal("expected load result id to match")
 		}
 
 	})
@@ -97,7 +103,7 @@ func get_recordBasicSetup(extra map[string]any) *entityTestSetup {
 	client := sdk.TestSDK(options, extra)
 
 	// Generate idmap via transform, matching TS pattern.
-	idmap := vs.Transform(
+	idmap, _ := vs.Transform(
 		[]any{"get_record01", "get_record02", "get_record03", "base01", "table01"},
 		map[string]any{
 			"`$PACK`": []any{"", map[string]any{
@@ -117,7 +123,7 @@ func get_recordBasicSetup(extra map[string]any) *entityTestSetup {
 		"AIRTABLE_TEST_GET_RECORD_ENTID": idmap,
 		"AIRTABLE_TEST_LIVE":      "FALSE",
 		"AIRTABLE_TEST_EXPLAIN":   "FALSE",
-		"AIRTABLE_APIKEY":         "NONE",
+		"AIRTABLE_APIKEY":         "",
 	})
 
 	idmapResolved := core.ToMapAny(env["AIRTABLE_TEST_GET_RECORD_ENTID"])
@@ -126,11 +132,23 @@ func get_recordBasicSetup(extra map[string]any) *entityTestSetup {
 	}
 
 	if env["AIRTABLE_TEST_LIVE"] == "TRUE" {
+		// An empty map, not a nil one: Merge returns nil when its last entry
+		// is nil, and BasicSetup is normally called with no extras - so a
+		// bare nil silently discarded the apikey and server values below.
+		extraOpts := extra
+		if extraOpts == nil {
+			extraOpts = map[string]any{}
+		}
+
 		mergedOpts := vs.Merge([]any{
+			// liveClientOptions() FIRST, so the generated fields below win:
+			// sdk-test-control.json's test.client.options adds to the live
+			// client, it does not redirect it.
+			liveClientOptions(),
 			map[string]any{
 				"apikey": env["AIRTABLE_APIKEY"],
 			},
-			extra,
+			extraOpts,
 		})
 		client = sdk.NewAirtableSDK(core.ToMapAny(mergedOpts))
 	}

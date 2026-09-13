@@ -17,6 +17,7 @@ export interface CreateRecordCreateData {
     records?: any[];
 }
 export interface GetRecord {
+    id?: string;
 }
 export interface GetRecordLoadMatch {
     base_id: string;

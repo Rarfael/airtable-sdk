@@ -35,9 +35,13 @@ main: kit: entity: base: {
         {
           method: "GET"
           orig: "/meta/bases"
-          parts: [
-            "meta"
-            "bases"
+          segments: [
+            {
+              lit: "meta"
+            }
+            {
+              lit: "bases"
+            }
           ]
           transform: {
             req: "`reqdata`"

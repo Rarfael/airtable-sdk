@@ -44,10 +44,14 @@ describe("GetRecordEntity", function()
 
     -- LOAD
     local get_record_ref01_ent = client:GetRecord(nil)
-    local get_record_ref01_match_dt0 = {}
+    local get_record_ref01_match_dt0 = {
+      id = get_record_ref01_data["id"],
+    }
     local get_record_ref01_data_dt0_loaded, err = get_record_ref01_ent:load(get_record_ref01_match_dt0, nil)
     assert.is_nil(err)
-    assert.is_not_nil(get_record_ref01_data_dt0_loaded)
+    local get_record_ref01_data_dt0_load_result = helpers.to_map(type(get_record_ref01_data_dt0_loaded) == 'table' and get_record_ref01_data_dt0_loaded.data_get and get_record_ref01_data_dt0_loaded:data_get() or get_record_ref01_data_dt0_loaded)
+    assert.is_not_nil(get_record_ref01_data_dt0_load_result)
+    assert.are.equal(get_record_ref01_data_dt0_load_result["id"], get_record_ref01_data["id"])
 
   end)
 end)
@@ -91,7 +95,7 @@ function get_record_basic_setup(extra)
     ["AIRTABLE_TEST_GET_RECORD_ENTID"] = idmap,
     ["AIRTABLE_TEST_LIVE"] = "FALSE",
     ["AIRTABLE_TEST_EXPLAIN"] = "FALSE",
-    ["AIRTABLE_APIKEY"] = "NONE",
+    ["AIRTABLE_APIKEY"] = "",
   })
 
   local idmap_resolved = helpers.to_map(
@@ -102,6 +106,9 @@ function get_record_basic_setup(extra)
 
   if env["AIRTABLE_TEST_LIVE"] == "TRUE" then
     local merged_opts = vs.merge({
+      -- FIRST, so the generated fields below win: sdk-test-control.json's
+      -- test.client.options adds to the live client, it does not redirect it.
+      runner.live_client_options(),
       {
         apikey = env["AIRTABLE_APIKEY"],
       },

@@ -34,6 +34,7 @@
 
 /**
  * @typedef {Object} GetRecord
+ * @property {string} [id]
  */
 
 /**

@@ -77,6 +77,10 @@ class AirtableConfig
               'type' => '`$STRING`',
             ],
           ],
+          'id' => [
+            'field' => 'id',
+            'name' => 'id',
+          ],
           'name' => 'base',
           'op' => [
             'list' => [
@@ -88,14 +92,22 @@ class AirtableConfig
                   'kind' => 'http',
                   'method' => 'GET',
                   'orig' => '/meta/bases',
-                  'parts' => [
-                    'meta',
-                    'bases',
+                  'segments' => [
+                    [
+                      'lit' => 'meta',
+                    ],
+                    [
+                      'lit' => 'bases',
+                    ],
                   ],
                   'select' => [],
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body.bases`',
+                  ],
+                  'parts' => [
+                    'meta',
+                    'bases',
                   ],
                 ],
               ],
@@ -140,14 +152,18 @@ class AirtableConfig
                   'kind' => 'http',
                   'method' => 'POST',
                   'orig' => '/{baseId}/{tableId}',
-                  'parts' => [
-                    '{base_id}',
-                    '{table_id}',
-                  ],
                   'rename' => [
                     'param' => [
                       'baseId' => 'base_id',
                       'tableId' => 'table_id',
+                    ],
+                  ],
+                  'segments' => [
+                    [
+                      'var' => 'base_id',
+                    ],
+                    [
+                      'var' => 'table_id',
                     ],
                   ],
                   'select' => [
@@ -160,6 +176,10 @@ class AirtableConfig
                     'req' => '`reqdata`',
                     'res' => '`body`',
                   ],
+                  'parts' => [
+                    '{base_id}',
+                    '{table_id}',
+                  ],
                 ],
               ],
             ],
@@ -169,7 +189,22 @@ class AirtableConfig
           ],
         ],
         'get_record' => [
-          'fields' => [],
+          'fields' => [
+            [
+              'name' => 'id',
+              'type' => '`$STRING`',
+            ],
+          ],
+          'id' => [
+            'field' => 'id',
+            'name' => 'id',
+            'parts' => [
+              'base_id',
+              'table_id',
+              'record_id',
+            ],
+            'sep' => '/',
+          ],
           'name' => 'get_record',
           'op' => [
             'load' => [
@@ -205,16 +240,22 @@ class AirtableConfig
                   'kind' => 'http',
                   'method' => 'GET',
                   'orig' => '/{baseId}/{tableId}/{recordId}',
-                  'parts' => [
-                    '{base_id}',
-                    '{table_id}',
-                    '{record_id}',
-                  ],
                   'rename' => [
                     'param' => [
                       'baseId' => 'base_id',
                       'recordId' => 'record_id',
                       'tableId' => 'table_id',
+                    ],
+                  ],
+                  'segments' => [
+                    [
+                      'var' => 'base_id',
+                    ],
+                    [
+                      'var' => 'table_id',
+                    ],
+                    [
+                      'var' => 'record_id',
                     ],
                   ],
                   'select' => [
@@ -227,6 +268,11 @@ class AirtableConfig
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body.fields`',
+                  ],
+                  'parts' => [
+                    '{base_id}',
+                    '{table_id}',
+                    '{record_id}',
                   ],
                 ],
               ],
@@ -250,6 +296,10 @@ class AirtableConfig
               'name' => 'id',
               'type' => '`$STRING`',
             ],
+          ],
+          'id' => [
+            'field' => 'id',
+            'name' => 'id',
           ],
           'name' => 'list_record',
           'op' => [
@@ -279,14 +329,18 @@ class AirtableConfig
                   'kind' => 'http',
                   'method' => 'GET',
                   'orig' => '/{baseId}/{tableId}',
-                  'parts' => [
-                    '{base_id}',
-                    '{table_id}',
-                  ],
                   'rename' => [
                     'param' => [
                       'baseId' => 'base_id',
                       'tableId' => 'table_id',
+                    ],
+                  ],
+                  'segments' => [
+                    [
+                      'var' => 'base_id',
+                    ],
+                    [
+                      'var' => 'table_id',
                     ],
                   ],
                   'select' => [
@@ -298,6 +352,10 @@ class AirtableConfig
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body.records`',
+                  ],
+                  'parts' => [
+                    '{base_id}',
+                    '{table_id}',
                   ],
                 ],
               ],
@@ -326,6 +384,10 @@ class AirtableConfig
               'type' => '`$STRING`',
             ],
           ],
+          'id' => [
+            'field' => 'id',
+            'name' => 'id',
+          ],
           'name' => 'table',
           'op' => [
             'create' => [
@@ -347,15 +409,23 @@ class AirtableConfig
                   'kind' => 'http',
                   'method' => 'POST',
                   'orig' => '/meta/bases/{baseId}/tables',
-                  'parts' => [
-                    'meta',
-                    'bases',
-                    '{base_id}',
-                    'tables',
-                  ],
                   'rename' => [
                     'param' => [
                       'baseId' => 'base_id',
+                    ],
+                  ],
+                  'segments' => [
+                    [
+                      'lit' => 'meta',
+                    ],
+                    [
+                      'lit' => 'bases',
+                    ],
+                    [
+                      'var' => 'base_id',
+                    ],
+                    [
+                      'lit' => 'tables',
                     ],
                   ],
                   'select' => [
@@ -366,6 +436,12 @@ class AirtableConfig
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body`',
+                  ],
+                  'parts' => [
+                    'meta',
+                    'bases',
+                    '{base_id}',
+                    'tables',
                   ],
                 ],
               ],
@@ -389,15 +465,23 @@ class AirtableConfig
                   'kind' => 'http',
                   'method' => 'GET',
                   'orig' => '/meta/bases/{baseId}/tables',
-                  'parts' => [
-                    'meta',
-                    'bases',
-                    '{base_id}',
-                    'tables',
-                  ],
                   'rename' => [
                     'param' => [
                       'baseId' => 'base_id',
+                    ],
+                  ],
+                  'segments' => [
+                    [
+                      'lit' => 'meta',
+                    ],
+                    [
+                      'lit' => 'bases',
+                    ],
+                    [
+                      'var' => 'base_id',
+                    ],
+                    [
+                      'lit' => 'tables',
                     ],
                   ],
                   'select' => [
@@ -408,6 +492,12 @@ class AirtableConfig
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body.tables`',
+                  ],
+                  'parts' => [
+                    'meta',
+                    'bases',
+                    '{base_id}',
+                    'tables',
                   ],
                 ],
               ],

@@ -55,6 +55,10 @@ func MakeConfig() map[string]any {
 						"type": "`$STRING`",
 					},
 				},
+				"id": map[string]any{
+					"field": "id",
+					"name": "id",
+				},
 				"name": "base",
 				"op": map[string]any{
 					"list": map[string]any{
@@ -66,14 +70,22 @@ func MakeConfig() map[string]any {
 								"kind": "http",
 								"method": "GET",
 								"orig": "/meta/bases",
-								"parts": []any{
-									"meta",
-									"bases",
+								"segments": []any{
+									map[string]any{
+										"lit": "meta",
+									},
+									map[string]any{
+										"lit": "bases",
+									},
 								},
 								"select": map[string]any{},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.bases`",
+								},
+								"parts": []any{
+									"meta",
+									"bases",
 								},
 							},
 						},
@@ -118,14 +130,18 @@ func MakeConfig() map[string]any {
 								"kind": "http",
 								"method": "POST",
 								"orig": "/{baseId}/{tableId}",
-								"parts": []any{
-									"{base_id}",
-									"{table_id}",
-								},
 								"rename": map[string]any{
 									"param": map[string]any{
 										"baseId": "base_id",
 										"tableId": "table_id",
+									},
+								},
+								"segments": []any{
+									map[string]any{
+										"var": "base_id",
+									},
+									map[string]any{
+										"var": "table_id",
 									},
 								},
 								"select": map[string]any{
@@ -138,6 +154,10 @@ func MakeConfig() map[string]any {
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
+								"parts": []any{
+									"{base_id}",
+									"{table_id}",
+								},
 							},
 						},
 					},
@@ -147,7 +167,22 @@ func MakeConfig() map[string]any {
 				},
 			},
 			"get_record": map[string]any{
-				"fields": []any{},
+				"fields": []any{
+					map[string]any{
+						"name": "id",
+						"type": "`$STRING`",
+					},
+				},
+				"id": map[string]any{
+					"field": "id",
+					"name": "id",
+					"parts": []any{
+						"base_id",
+						"table_id",
+						"record_id",
+					},
+					"sep": "/",
+				},
 				"name": "get_record",
 				"op": map[string]any{
 					"load": map[string]any{
@@ -183,16 +218,22 @@ func MakeConfig() map[string]any {
 								"kind": "http",
 								"method": "GET",
 								"orig": "/{baseId}/{tableId}/{recordId}",
-								"parts": []any{
-									"{base_id}",
-									"{table_id}",
-									"{record_id}",
-								},
 								"rename": map[string]any{
 									"param": map[string]any{
 										"baseId": "base_id",
 										"recordId": "record_id",
 										"tableId": "table_id",
+									},
+								},
+								"segments": []any{
+									map[string]any{
+										"var": "base_id",
+									},
+									map[string]any{
+										"var": "table_id",
+									},
+									map[string]any{
+										"var": "record_id",
 									},
 								},
 								"select": map[string]any{
@@ -205,6 +246,11 @@ func MakeConfig() map[string]any {
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.fields`",
+								},
+								"parts": []any{
+									"{base_id}",
+									"{table_id}",
+									"{record_id}",
 								},
 							},
 						},
@@ -228,6 +274,10 @@ func MakeConfig() map[string]any {
 						"name": "id",
 						"type": "`$STRING`",
 					},
+				},
+				"id": map[string]any{
+					"field": "id",
+					"name": "id",
 				},
 				"name": "list_record",
 				"op": map[string]any{
@@ -257,14 +307,18 @@ func MakeConfig() map[string]any {
 								"kind": "http",
 								"method": "GET",
 								"orig": "/{baseId}/{tableId}",
-								"parts": []any{
-									"{base_id}",
-									"{table_id}",
-								},
 								"rename": map[string]any{
 									"param": map[string]any{
 										"baseId": "base_id",
 										"tableId": "table_id",
+									},
+								},
+								"segments": []any{
+									map[string]any{
+										"var": "base_id",
+									},
+									map[string]any{
+										"var": "table_id",
 									},
 								},
 								"select": map[string]any{
@@ -276,6 +330,10 @@ func MakeConfig() map[string]any {
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.records`",
+								},
+								"parts": []any{
+									"{base_id}",
+									"{table_id}",
 								},
 							},
 						},
@@ -304,6 +362,10 @@ func MakeConfig() map[string]any {
 						"type": "`$STRING`",
 					},
 				},
+				"id": map[string]any{
+					"field": "id",
+					"name": "id",
+				},
 				"name": "table",
 				"op": map[string]any{
 					"create": map[string]any{
@@ -325,15 +387,23 @@ func MakeConfig() map[string]any {
 								"kind": "http",
 								"method": "POST",
 								"orig": "/meta/bases/{baseId}/tables",
-								"parts": []any{
-									"meta",
-									"bases",
-									"{base_id}",
-									"tables",
-								},
 								"rename": map[string]any{
 									"param": map[string]any{
 										"baseId": "base_id",
+									},
+								},
+								"segments": []any{
+									map[string]any{
+										"lit": "meta",
+									},
+									map[string]any{
+										"lit": "bases",
+									},
+									map[string]any{
+										"var": "base_id",
+									},
+									map[string]any{
+										"lit": "tables",
 									},
 								},
 								"select": map[string]any{
@@ -344,6 +414,12 @@ func MakeConfig() map[string]any {
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
+								},
+								"parts": []any{
+									"meta",
+									"bases",
+									"{base_id}",
+									"tables",
 								},
 							},
 						},
@@ -367,15 +443,23 @@ func MakeConfig() map[string]any {
 								"kind": "http",
 								"method": "GET",
 								"orig": "/meta/bases/{baseId}/tables",
-								"parts": []any{
-									"meta",
-									"bases",
-									"{base_id}",
-									"tables",
-								},
 								"rename": map[string]any{
 									"param": map[string]any{
 										"baseId": "base_id",
+									},
+								},
+								"segments": []any{
+									map[string]any{
+										"lit": "meta",
+									},
+									map[string]any{
+										"lit": "bases",
+									},
+									map[string]any{
+										"var": "base_id",
+									},
+									map[string]any{
+										"lit": "tables",
 									},
 								},
 								"select": map[string]any{
@@ -386,6 +470,12 @@ func MakeConfig() map[string]any {
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.tables`",
+								},
+								"parts": []any{
+									"meta",
+									"bases",
+									"{base_id}",
+									"tables",
 								},
 							},
 						},
@@ -401,6 +491,17 @@ func MakeConfig() map[string]any {
 			},
 		},
 	}
+}
+
+// The plugin definitions the model selected per feature, as []any so a
+// feature package can consume them without core naming its types. Empty
+// when no active feature declares active plugin groups for this target.
+var featurePlugins = map[string][]any{
+}
+
+// FeaturePlugins is the definitions list for one feature's chain.
+func FeaturePlugins(name string) []any {
+	return featurePlugins[name]
 }
 
 var (

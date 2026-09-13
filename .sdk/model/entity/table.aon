@@ -51,17 +51,25 @@ main: kit: entity: table: {
           }
           method: "POST"
           orig: "/meta/bases/{baseId}/tables"
-          parts: [
-            "meta"
-            "bases"
-            "{base_id}"
-            "tables"
-          ]
           rename: {
             param: {
               baseId: "base_id"
             }
           }
+          segments: [
+            {
+              lit: "meta"
+            }
+            {
+              lit: "bases"
+            }
+            {
+              var: "base_id"
+            }
+            {
+              lit: "tables"
+            }
+          ]
           select: {
             exist: [
               "base_id"
@@ -91,17 +99,25 @@ main: kit: entity: table: {
           }
           method: "GET"
           orig: "/meta/bases/{baseId}/tables"
-          parts: [
-            "meta"
-            "bases"
-            "{base_id}"
-            "tables"
-          ]
           rename: {
             param: {
               baseId: "base_id"
             }
           }
+          segments: [
+            {
+              lit: "meta"
+            }
+            {
+              lit: "bases"
+            }
+            {
+              var: "base_id"
+            }
+            {
+              lit: "tables"
+            }
+          ]
           select: {
             exist: [
               "base_id"

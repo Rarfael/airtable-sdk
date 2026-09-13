@@ -53,16 +53,20 @@ main: kit: entity: list_record: {
           }
           method: "GET"
           orig: "/{baseId}/{tableId}"
-          parts: [
-            "{base_id}"
-            "{table_id}"
-          ]
           rename: {
             param: {
               baseId: "base_id"
               tableId: "table_id"
             }
           }
+          segments: [
+            {
+              var: "base_id"
+            }
+            {
+              var: "table_id"
+            }
+          ]
           select: {
             exist: [
               "base_id"

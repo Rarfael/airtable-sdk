@@ -52,7 +52,7 @@ func TestCreateRecordEntity(t *testing.T) {
 		// CREATE
 		createRecordRef01Ent := client.CreateRecord(nil)
 		createRecordRef01Data := core.ToMapAny(vs.GetProp(
-			vs.GetPath([]any{"new", "create_record"}, setup.data), "create_record_ref01"))
+			vs.GetPath(setup.data, []any{"new", "create_record"}), "create_record_ref01"))
 		createRecordRef01Data["base_id"] = setup.idmap["base01"]
 		createRecordRef01Data["table_id"] = setup.idmap["table01"]
 
@@ -92,7 +92,7 @@ func create_recordBasicSetup(extra map[string]any) *entityTestSetup {
 	client := sdk.TestSDK(options, extra)
 
 	// Generate idmap via transform, matching TS pattern.
-	idmap := vs.Transform(
+	idmap, _ := vs.Transform(
 		[]any{"create_record01", "create_record02", "create_record03", "base01", "table01"},
 		map[string]any{
 			"`$PACK`": []any{"", map[string]any{
@@ -112,7 +112,7 @@ func create_recordBasicSetup(extra map[string]any) *entityTestSetup {
 		"AIRTABLE_TEST_CREATE_RECORD_ENTID": idmap,
 		"AIRTABLE_TEST_LIVE":      "FALSE",
 		"AIRTABLE_TEST_EXPLAIN":   "FALSE",
-		"AIRTABLE_APIKEY":         "NONE",
+		"AIRTABLE_APIKEY":         "",
 	})
 
 	idmapResolved := core.ToMapAny(env["AIRTABLE_TEST_CREATE_RECORD_ENTID"])
@@ -121,11 +121,23 @@ func create_recordBasicSetup(extra map[string]any) *entityTestSetup {
 	}
 
 	if env["AIRTABLE_TEST_LIVE"] == "TRUE" {
+		// An empty map, not a nil one: Merge returns nil when its last entry
+		// is nil, and BasicSetup is normally called with no extras - so a
+		// bare nil silently discarded the apikey and server values below.
+		extraOpts := extra
+		if extraOpts == nil {
+			extraOpts = map[string]any{}
+		}
+
 		mergedOpts := vs.Merge([]any{
+			// liveClientOptions() FIRST, so the generated fields below win:
+			// sdk-test-control.json's test.client.options adds to the live
+			// client, it does not redirect it.
+			liveClientOptions(),
 			map[string]any{
 				"apikey": env["AIRTABLE_APIKEY"],
 			},
-			extra,
+			extraOpts,
 		})
 		client = sdk.NewAirtableSDK(core.ToMapAny(mergedOpts))
 	}

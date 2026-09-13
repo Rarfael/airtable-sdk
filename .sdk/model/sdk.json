@@ -67,9 +67,13 @@
                   "kind": "http",
                   "method": "GET",
                   "orig": "/meta/bases",
-                  "parts": [
-                    "meta",
-                    "bases"
+                  "segments": [
+                    {
+                      "lit": "meta"
+                    },
+                    {
+                      "lit": "bases"
+                    }
                   ],
                   "select": {},
                   "transform": {
@@ -128,16 +132,20 @@
                   "kind": "http",
                   "method": "POST",
                   "orig": "/{baseId}/{tableId}",
-                  "parts": [
-                    "{base_id}",
-                    "{table_id}"
-                  ],
                   "rename": {
                     "param": {
                       "baseId": "base_id",
                       "tableId": "table_id"
                     }
                   },
+                  "segments": [
+                    {
+                      "var": "base_id"
+                    },
+                    {
+                      "var": "table_id"
+                    }
+                  ],
                   "select": {
                     "exist": [
                       "base_id",
@@ -161,7 +169,24 @@
           "alias": {
             "field": {}
           },
-          "fields": [],
+          "fields": [
+            {
+              "active": true,
+              "name": "id",
+              "req": false,
+              "type": "`$STRING`"
+            }
+          ],
+          "id": {
+            "field": "id",
+            "name": "id",
+            "parts": [
+              "base_id",
+              "table_id",
+              "record_id"
+            ],
+            "sep": "/"
+          },
           "name": "get_record",
           "op": {
             "load": {
@@ -201,11 +226,6 @@
                   "kind": "http",
                   "method": "GET",
                   "orig": "/{baseId}/{tableId}/{recordId}",
-                  "parts": [
-                    "{base_id}",
-                    "{table_id}",
-                    "{record_id}"
-                  ],
                   "rename": {
                     "param": {
                       "baseId": "base_id",
@@ -213,6 +233,17 @@
                       "tableId": "table_id"
                     }
                   },
+                  "segments": [
+                    {
+                      "var": "base_id"
+                    },
+                    {
+                      "var": "table_id"
+                    },
+                    {
+                      "var": "record_id"
+                    }
+                  ],
                   "select": {
                     "exist": [
                       "base_id",
@@ -292,16 +323,20 @@
                   "kind": "http",
                   "method": "GET",
                   "orig": "/{baseId}/{tableId}",
-                  "parts": [
-                    "{base_id}",
-                    "{table_id}"
-                  ],
                   "rename": {
                     "param": {
                       "baseId": "base_id",
                       "tableId": "table_id"
                     }
                   },
+                  "segments": [
+                    {
+                      "var": "base_id"
+                    },
+                    {
+                      "var": "table_id"
+                    }
+                  ],
                   "select": {
                     "exist": [
                       "base_id",
@@ -378,17 +413,25 @@
                   "kind": "http",
                   "method": "POST",
                   "orig": "/meta/bases/{baseId}/tables",
-                  "parts": [
-                    "meta",
-                    "bases",
-                    "{base_id}",
-                    "tables"
-                  ],
                   "rename": {
                     "param": {
                       "baseId": "base_id"
                     }
                   },
+                  "segments": [
+                    {
+                      "lit": "meta"
+                    },
+                    {
+                      "lit": "bases"
+                    },
+                    {
+                      "var": "base_id"
+                    },
+                    {
+                      "lit": "tables"
+                    }
+                  ],
                   "select": {
                     "exist": [
                       "base_id"
@@ -422,17 +465,25 @@
                   "kind": "http",
                   "method": "GET",
                   "orig": "/meta/bases/{baseId}/tables",
-                  "parts": [
-                    "meta",
-                    "bases",
-                    "{base_id}",
-                    "tables"
-                  ],
                   "rename": {
                     "param": {
                       "baseId": "base_id"
                     }
                   },
+                  "segments": [
+                    {
+                      "lit": "meta"
+                    },
+                    {
+                      "lit": "bases"
+                    },
+                    {
+                      "var": "base_id"
+                    },
+                    {
+                      "lit": "tables"
+                    }
+                  ],
                   "select": {
                     "exist": [
                       "base_id"
@@ -519,8 +570,11 @@
             }
           },
           "name": "test",
+          "needs": {},
           "origname": "",
           "package": "@voxgig/sdkgen",
+          "plugin": {},
+          "spec": {},
           "target": {
             "go": {
               "deps": {}
@@ -767,6 +821,9 @@
             "sdkrel": ""
           },
           "package": "@voxgig/sdkgen",
+          "provides": {
+            "sekreto": true
+          },
           "publish": {
             "registry": {
               "active": false,
@@ -792,6 +849,10 @@
             "version": "0.0.1"
           },
           "srcfeature": false,
+          "superseded": [
+            "test/runner_test.go",
+            "test/struct_runner_test.go"
+          ],
           "title": "Golang"
         },
         "go-cli": {
@@ -843,6 +904,7 @@
               "active": false
             }
           },
+          "provides": {},
           "publish": {
             "registry": {
               "active": false,
@@ -867,6 +929,7 @@
             },
             "version": "0.0.1"
           },
+          "superseded": [],
           "title": "Go CLI"
         },
         "go-mcp": {
@@ -918,6 +981,7 @@
               "active": false
             }
           },
+          "provides": {},
           "publish": {
             "registry": {
               "active": false,
@@ -942,6 +1006,7 @@
             },
             "version": "0.0.1"
           },
+          "superseded": [],
           "title": "Go MCP server"
         },
         "js": {
@@ -982,6 +1047,9 @@
             "sdkrel": ""
           },
           "package": "@voxgig/sdkgen",
+          "provides": {
+            "sekreto": true
+          },
           "publish": {
             "registry": {
               "active": false,
@@ -1006,6 +1074,9 @@
             },
             "version": "0.0.1"
           },
+          "superseded": [
+            "test/runner.js"
+          ],
           "title": "JavaScript"
         },
         "lua": {
@@ -1046,6 +1117,9 @@
             "sdkrel": ""
           },
           "package": "@voxgig/sdkgen",
+          "provides": {
+            "sekreto": true
+          },
           "publish": {
             "registry": {
               "active": false,
@@ -1071,6 +1145,9 @@
             "version": "0.0.1"
           },
           "srcfeature": false,
+          "superseded": [
+            "test/struct_runner.lua"
+          ],
           "title": "Lua"
         },
         "php": {
@@ -1105,6 +1182,9 @@
             "sdkrel": ""
           },
           "package": "@voxgig/sdkgen",
+          "provides": {
+            "sekreto": true
+          },
           "publish": {
             "registry": {
               "active": false,
@@ -1130,6 +1210,9 @@
             "version": "0.0.1"
           },
           "srcfeature": false,
+          "superseded": [
+            "test/StructRunner.php"
+          ],
           "title": "PHP"
         },
         "py": {
@@ -1170,6 +1253,9 @@
             "sdkrel": ""
           },
           "package": "@voxgig/sdkgen",
+          "provides": {
+            "sekreto": true
+          },
           "publish": {
             "registry": {
               "active": false,
@@ -1195,6 +1281,9 @@
             "version": "0.0.1"
           },
           "srcfeature": false,
+          "superseded": [
+            "test/struct_runner.py"
+          ],
           "title": "Python"
         },
         "ts": {
@@ -1212,11 +1301,6 @@
               "active": true,
               "kind": "dev",
               "version": "^25.6.0"
-            },
-            "dotenv": {
-              "active": true,
-              "kind": "dev",
-              "version": "^17.4.2"
             },
             "typescript": {
               "active": true,
@@ -1245,6 +1329,9 @@
             "sdkrel": ""
           },
           "package": "@voxgig/sdkgen",
+          "provides": {
+            "sekreto": true
+          },
           "publish": {
             "registry": {
               "active": false,
@@ -1269,6 +1356,14 @@
             },
             "version": "0.0.1"
           },
+          "superseded": [
+            "test/runner.ts",
+            "test/vendor/omni/compat.ts",
+            "src/feature/secrets/sekreto/Providers.ts",
+            "src/feature/secrets/sekreto/Sigv4.ts",
+            "src/feature/secrets/sekreto/provider/Registry.ts",
+            "src/feature/secrets/sekreto/provider/http.ts"
+          ],
           "title": "TypeScript"
         }
       },

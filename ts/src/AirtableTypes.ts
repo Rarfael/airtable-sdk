@@ -28,6 +28,7 @@ export interface CreateRecordCreateData {
 }
 
 export interface GetRecord {
+  id?: string
 }
 
 export interface GetRecordLoadMatch {

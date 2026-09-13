@@ -41,8 +41,8 @@ class CreateRecordCreateData(CreateRecordCreateDataRequired, total=False):
     records: list
 
 
-class GetRecord(TypedDict):
-    pass
+class GetRecord(TypedDict, total=False):
+    id: str
 
 
 class GetRecordLoadMatch(TypedDict):

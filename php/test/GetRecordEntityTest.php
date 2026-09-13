@@ -48,9 +48,13 @@ class GetRecordEntityTest extends TestCase
 
         // LOAD
         $get_record_ref01_ent = $client->GetRecord(null);
-        $get_record_ref01_match_dt0 = [];
+        $get_record_ref01_match_dt0 = [
+            "id" => $get_record_ref01_data["id"],
+        ];
         $get_record_ref01_data_dt0_loaded = $get_record_ref01_ent->load($get_record_ref01_match_dt0, null);
-        $this->assertNotNull($get_record_ref01_data_dt0_loaded);
+        $get_record_ref01_data_dt0_load_result = Helpers::to_map(is_object($get_record_ref01_data_dt0_loaded) && method_exists($get_record_ref01_data_dt0_loaded, 'data_get') ? $get_record_ref01_data_dt0_loaded->data_get() : $get_record_ref01_data_dt0_loaded);
+        $this->assertNotNull($get_record_ref01_data_dt0_load_result);
+        $this->assertEquals($get_record_ref01_data_dt0_load_result["id"], $get_record_ref01_data["id"]);
 
     }
 }
@@ -84,7 +88,7 @@ function get_record_basic_setup($extra)
         "AIRTABLE_TEST_GET_RECORD_ENTID" => $idmap,
         "AIRTABLE_TEST_LIVE" => "FALSE",
         "AIRTABLE_TEST_EXPLAIN" => "FALSE",
-        "AIRTABLE_APIKEY" => "NONE",
+        "AIRTABLE_APIKEY" => "",
     ]);
 
     $idmap_resolved = Helpers::to_map(
@@ -95,12 +99,27 @@ function get_record_basic_setup($extra)
 
     if ($env["AIRTABLE_TEST_LIVE"] === "TRUE") {
         $merged_opts = Vs::merge([
+            // FIRST, so the generated fields below win: sdk-test-control.json's
+            // test.client.options adds to the live client, it does not redirect it.
+            Runner::live_client_options(),
             [
                 "apikey" => $env["AIRTABLE_APIKEY"],
             ],
-            $extra ?? [],
+            // ismap, not a plain "?? []" default: an empty PHP array is a
+            // LIST, and a non-map later entry REPLACES the accumulated map in
+            // merge - so the no-extras call discarded live_client_options()
+            // and the apikey/server map above it.
+            Vs::ismap($extra) ? $extra : new \stdClass(),
         ]);
-        $client = new AirtableSDK(Helpers::to_map($merged_opts));
+        // "?? []" because merge legitimately answers with a stdClass when every
+        // contributing entry is an EMPTY map - an SDK with no apikey and no
+        // server variables generates an empty middle entry, so that is the
+        // common case, not the edge one. to_map returns null for a non-array by
+        // design, and the constructor takes a non-nullable array, so without the
+        // fallback every such SDK died on "must be of type array, null given"
+        // the moment live mode was switched on. Offline mode never reaches this
+        // branch, which is why the offline suite stayed green.
+        $client = new AirtableSDK(Helpers::to_map($merged_opts) ?? []);
     }
 
     $live = $env["AIRTABLE_TEST_LIVE"] === "TRUE";

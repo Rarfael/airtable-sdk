@@ -48,9 +48,13 @@ class TestGetRecordEntity:
 
         # LOAD
         get_record_ref01_ent = client.GetRecord(None)
-        get_record_ref01_match_dt0 = {}
+        get_record_ref01_match_dt0 = {
+            "id": get_record_ref01_data["id"],
+        }
         get_record_ref01_data_dt0_loaded = get_record_ref01_ent.load(get_record_ref01_match_dt0, None)
-        assert get_record_ref01_data_dt0_loaded is not None
+        get_record_ref01_data_dt0_load_result = helpers.to_map(runner.entity_data(get_record_ref01_data_dt0_loaded))
+        assert get_record_ref01_data_dt0_load_result is not None
+        assert get_record_ref01_data_dt0_load_result["id"] == get_record_ref01_data["id"]
 
 
 
@@ -90,7 +94,7 @@ def _get_record_basic_setup(extra):
         "AIRTABLE_TEST_GET_RECORD_ENTID": idmap,
         "AIRTABLE_TEST_LIVE": "FALSE",
         "AIRTABLE_TEST_EXPLAIN": "FALSE",
-        "AIRTABLE_APIKEY": "NONE",
+        "AIRTABLE_APIKEY": "",
     })
 
     idmap_resolved = helpers.to_map(
@@ -100,6 +104,10 @@ def _get_record_basic_setup(extra):
 
     if env.get("AIRTABLE_TEST_LIVE") == "TRUE":
         merged_opts = vs.merge([
+            # FIRST, so the generated fields below win: sdk-test-control.json's
+            # test.client.options adds to the live client, it does not
+            # redirect it.
+            runner.live_client_options(),
             {
                 "apikey": env.get("AIRTABLE_APIKEY"),
             },

@@ -17,6 +17,7 @@ const { AirtableEntityBase } = require('./AirtableEntityBase')
 const { BaseFeature } = require('./feature/base/BaseFeature')
 
 
+
 const stdutil = new Utility()
 
 
@@ -26,6 +27,7 @@ class AirtableSDK {
   _utility = new Utility()
   _features
   _rootctx
+  
 
   constructor(options) {
 
@@ -98,6 +100,8 @@ class AirtableSDK {
     return this._utility.struct.clone(this._utility)
   }
 
+  
+
 
   async prepare(fetchargs) {
     const utility = this._utility
@@ -143,6 +147,8 @@ class AirtableSDK {
         spec.headers[key] = uheaders[key]
       }
     }
+
+    
 
     // Apply SDK auth (apikey, auth prefix, etc.)
     const authResult = prepareAuth(ctx)
@@ -385,6 +391,7 @@ const SDK = AirtableSDK
 module.exports = {
   stdutil,
   config,
+  
 
   BaseFeature,
   AirtableEntityBase,

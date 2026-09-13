@@ -51,6 +51,10 @@ local function make_config()
             ["type"] = "`$STRING`",
           },
         },
+        ["id"] = {
+          ["field"] = "id",
+          ["name"] = "id",
+        },
         ["name"] = "base",
         ["op"] = {
           ["list"] = {
@@ -62,14 +66,22 @@ local function make_config()
                 ["kind"] = "http",
                 ["method"] = "GET",
                 ["orig"] = "/meta/bases",
-                ["parts"] = {
-                  "meta",
-                  "bases",
+                ["segments"] = {
+                  {
+                    ["lit"] = "meta",
+                  },
+                  {
+                    ["lit"] = "bases",
+                  },
                 },
                 ["select"] = {},
                 ["transform"] = {
                   ["req"] = "`reqdata`",
                   ["res"] = "`body.bases`",
+                },
+                ["parts"] = {
+                  "meta",
+                  "bases",
                 },
               },
             },
@@ -114,14 +126,18 @@ local function make_config()
                 ["kind"] = "http",
                 ["method"] = "POST",
                 ["orig"] = "/{baseId}/{tableId}",
-                ["parts"] = {
-                  "{base_id}",
-                  "{table_id}",
-                },
                 ["rename"] = {
                   ["param"] = {
                     ["baseId"] = "base_id",
                     ["tableId"] = "table_id",
+                  },
+                },
+                ["segments"] = {
+                  {
+                    ["var"] = "base_id",
+                  },
+                  {
+                    ["var"] = "table_id",
                   },
                 },
                 ["select"] = {
@@ -134,6 +150,10 @@ local function make_config()
                   ["req"] = "`reqdata`",
                   ["res"] = "`body`",
                 },
+                ["parts"] = {
+                  "{base_id}",
+                  "{table_id}",
+                },
               },
             },
           },
@@ -143,7 +163,22 @@ local function make_config()
         },
       },
       ["get_record"] = {
-        ["fields"] = {},
+        ["fields"] = {
+          {
+            ["name"] = "id",
+            ["type"] = "`$STRING`",
+          },
+        },
+        ["id"] = {
+          ["field"] = "id",
+          ["name"] = "id",
+          ["parts"] = {
+            "base_id",
+            "table_id",
+            "record_id",
+          },
+          ["sep"] = "/",
+        },
         ["name"] = "get_record",
         ["op"] = {
           ["load"] = {
@@ -179,16 +214,22 @@ local function make_config()
                 ["kind"] = "http",
                 ["method"] = "GET",
                 ["orig"] = "/{baseId}/{tableId}/{recordId}",
-                ["parts"] = {
-                  "{base_id}",
-                  "{table_id}",
-                  "{record_id}",
-                },
                 ["rename"] = {
                   ["param"] = {
                     ["baseId"] = "base_id",
                     ["recordId"] = "record_id",
                     ["tableId"] = "table_id",
+                  },
+                },
+                ["segments"] = {
+                  {
+                    ["var"] = "base_id",
+                  },
+                  {
+                    ["var"] = "table_id",
+                  },
+                  {
+                    ["var"] = "record_id",
                   },
                 },
                 ["select"] = {
@@ -201,6 +242,11 @@ local function make_config()
                 ["transform"] = {
                   ["req"] = "`reqdata`",
                   ["res"] = "`body.fields`",
+                },
+                ["parts"] = {
+                  "{base_id}",
+                  "{table_id}",
+                  "{record_id}",
                 },
               },
             },
@@ -224,6 +270,10 @@ local function make_config()
             ["name"] = "id",
             ["type"] = "`$STRING`",
           },
+        },
+        ["id"] = {
+          ["field"] = "id",
+          ["name"] = "id",
         },
         ["name"] = "list_record",
         ["op"] = {
@@ -253,14 +303,18 @@ local function make_config()
                 ["kind"] = "http",
                 ["method"] = "GET",
                 ["orig"] = "/{baseId}/{tableId}",
-                ["parts"] = {
-                  "{base_id}",
-                  "{table_id}",
-                },
                 ["rename"] = {
                   ["param"] = {
                     ["baseId"] = "base_id",
                     ["tableId"] = "table_id",
+                  },
+                },
+                ["segments"] = {
+                  {
+                    ["var"] = "base_id",
+                  },
+                  {
+                    ["var"] = "table_id",
                   },
                 },
                 ["select"] = {
@@ -272,6 +326,10 @@ local function make_config()
                 ["transform"] = {
                   ["req"] = "`reqdata`",
                   ["res"] = "`body.records`",
+                },
+                ["parts"] = {
+                  "{base_id}",
+                  "{table_id}",
                 },
               },
             },
@@ -300,6 +358,10 @@ local function make_config()
             ["type"] = "`$STRING`",
           },
         },
+        ["id"] = {
+          ["field"] = "id",
+          ["name"] = "id",
+        },
         ["name"] = "table",
         ["op"] = {
           ["create"] = {
@@ -321,15 +383,23 @@ local function make_config()
                 ["kind"] = "http",
                 ["method"] = "POST",
                 ["orig"] = "/meta/bases/{baseId}/tables",
-                ["parts"] = {
-                  "meta",
-                  "bases",
-                  "{base_id}",
-                  "tables",
-                },
                 ["rename"] = {
                   ["param"] = {
                     ["baseId"] = "base_id",
+                  },
+                },
+                ["segments"] = {
+                  {
+                    ["lit"] = "meta",
+                  },
+                  {
+                    ["lit"] = "bases",
+                  },
+                  {
+                    ["var"] = "base_id",
+                  },
+                  {
+                    ["lit"] = "tables",
                   },
                 },
                 ["select"] = {
@@ -340,6 +410,12 @@ local function make_config()
                 ["transform"] = {
                   ["req"] = "`reqdata`",
                   ["res"] = "`body`",
+                },
+                ["parts"] = {
+                  "meta",
+                  "bases",
+                  "{base_id}",
+                  "tables",
                 },
               },
             },
@@ -363,15 +439,23 @@ local function make_config()
                 ["kind"] = "http",
                 ["method"] = "GET",
                 ["orig"] = "/meta/bases/{baseId}/tables",
-                ["parts"] = {
-                  "meta",
-                  "bases",
-                  "{base_id}",
-                  "tables",
-                },
                 ["rename"] = {
                   ["param"] = {
                     ["baseId"] = "base_id",
+                  },
+                },
+                ["segments"] = {
+                  {
+                    ["lit"] = "meta",
+                  },
+                  {
+                    ["lit"] = "bases",
+                  },
+                  {
+                    ["var"] = "base_id",
+                  },
+                  {
+                    ["lit"] = "tables",
                   },
                 },
                 ["select"] = {
@@ -382,6 +466,12 @@ local function make_config()
                 ["transform"] = {
                   ["req"] = "`reqdata`",
                   ["res"] = "`body.tables`",
+                },
+                ["parts"] = {
+                  "meta",
+                  "bases",
+                  "{base_id}",
+                  "tables",
                 },
               },
             },

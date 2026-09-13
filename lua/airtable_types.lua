@@ -25,6 +25,7 @@
 ---@field records? table
 
 ---@class GetRecord
+---@field id? string
 
 ---@class GetRecordLoadMatch
 ---@field base_id string

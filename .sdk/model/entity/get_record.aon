@@ -4,6 +4,25 @@ main: kit: entity: get_record: {
 
   alias: field: {}
 
+  fields: [
+    {
+      name: "id"
+      req: false
+      type: "`$STRING`"
+    }
+  ]
+
+  id: {
+    field: "id"
+    name: "id"
+    parts: [
+      "base_id"
+      "table_id"
+      "record_id"
+    ]
+    sep: "/"
+  }
+
   name: "get_record"
   op: {
     load: {
@@ -37,11 +56,6 @@ main: kit: entity: get_record: {
           }
           method: "GET"
           orig: "/{baseId}/{tableId}/{recordId}"
-          parts: [
-            "{base_id}"
-            "{table_id}"
-            "{record_id}"
-          ]
           rename: {
             param: {
               baseId: "base_id"
@@ -49,6 +63,17 @@ main: kit: entity: get_record: {
               tableId: "table_id"
             }
           }
+          segments: [
+            {
+              var: "base_id"
+            }
+            {
+              var: "table_id"
+            }
+            {
+              var: "record_id"
+            }
+          ]
           select: {
             exist: [
               "base_id"

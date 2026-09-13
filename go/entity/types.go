@@ -40,6 +40,7 @@ type CreateRecordCreateData struct {
 
 // GetRecord is the typed data model for the get_record entity.
 type GetRecord struct {
+	Id *string `json:"id,omitempty"`
 }
 
 // GetRecordLoadMatch is the typed request payload for GetRecord.LoadTyped.

@@ -98,7 +98,7 @@ func TestBaseEntity(t *testing.T) {
 		client := setup.client
 
 		// Bootstrap entity data from existing test data (no create step in flow).
-		baseRef01DataRaw := vs.Items(core.ToMapAny(vs.GetPath("existing.base", setup.data)))
+		baseRef01DataRaw := vs.Items(core.ToMapAny(vs.GetPath(setup.data, "existing.base")))
 		var baseRef01Data map[string]any
 		if len(baseRef01DataRaw) > 0 {
 			baseRef01Data = core.ToMapAny(baseRef01DataRaw[0][1])
@@ -147,7 +147,7 @@ func baseBasicSetup(extra map[string]any) *entityTestSetup {
 	client := sdk.TestSDK(options, extra)
 
 	// Generate idmap via transform, matching TS pattern.
-	idmap := vs.Transform(
+	idmap, _ := vs.Transform(
 		[]any{"base01", "base02", "base03"},
 		map[string]any{
 			"`$PACK`": []any{"", map[string]any{
@@ -167,7 +167,7 @@ func baseBasicSetup(extra map[string]any) *entityTestSetup {
 		"AIRTABLE_TEST_BASE_ENTID": idmap,
 		"AIRTABLE_TEST_LIVE":      "FALSE",
 		"AIRTABLE_TEST_EXPLAIN":   "FALSE",
-		"AIRTABLE_APIKEY":         "NONE",
+		"AIRTABLE_APIKEY":         "",
 	})
 
 	idmapResolved := core.ToMapAny(env["AIRTABLE_TEST_BASE_ENTID"])
@@ -176,11 +176,23 @@ func baseBasicSetup(extra map[string]any) *entityTestSetup {
 	}
 
 	if env["AIRTABLE_TEST_LIVE"] == "TRUE" {
+		// An empty map, not a nil one: Merge returns nil when its last entry
+		// is nil, and BasicSetup is normally called with no extras - so a
+		// bare nil silently discarded the apikey and server values below.
+		extraOpts := extra
+		if extraOpts == nil {
+			extraOpts = map[string]any{}
+		}
+
 		mergedOpts := vs.Merge([]any{
+			// liveClientOptions() FIRST, so the generated fields below win:
+			// sdk-test-control.json's test.client.options adds to the live
+			// client, it does not redirect it.
+			liveClientOptions(),
 			map[string]any{
 				"apikey": env["AIRTABLE_APIKEY"],
 			},
-			extra,
+			extraOpts,
 		})
 		client = sdk.NewAirtableSDK(core.ToMapAny(mergedOpts))
 	}
