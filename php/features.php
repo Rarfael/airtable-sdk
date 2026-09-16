@@ -4,7 +4,14 @@ declare(strict_types=1);
 // Airtable SDK feature factory
 
 require_once __DIR__ . '/feature/BaseFeature.php';
+require_once __DIR__ . '/feature/DebugFeature.php';
+require_once __DIR__ . '/feature/IdempotencyFeature.php';
+require_once __DIR__ . '/feature/MetricsFeature.php';
+require_once __DIR__ . '/feature/PagingFeature.php';
+require_once __DIR__ . '/feature/RatelimitFeature.php';
+require_once __DIR__ . '/feature/RetryFeature.php';
 require_once __DIR__ . '/feature/TestFeature.php';
+require_once __DIR__ . '/feature/TimeoutFeature.php';
 
 
 class AirtableFeatures
@@ -14,8 +21,22 @@ class AirtableFeatures
         switch ($name) {
             case "base":
                 return new AirtableBaseFeature();
+            case "debug":
+                return new AirtableDebugFeature();
+            case "idempotency":
+                return new AirtableIdempotencyFeature();
+            case "metrics":
+                return new AirtableMetricsFeature();
+            case "paging":
+                return new AirtablePagingFeature();
+            case "ratelimit":
+                return new AirtableRatelimitFeature();
+            case "retry":
+                return new AirtableRetryFeature();
             case "test":
                 return new AirtableTestFeature();
+            case "timeout":
+                return new AirtableTimeoutFeature();
             default:
                 return new AirtableBaseFeature();
         }
@@ -31,7 +52,14 @@ class AirtableFeatures
     {
         switch ($name) {
             case "base":
+            case "debug":
+            case "idempotency":
+            case "metrics":
+            case "paging":
+            case "ratelimit":
+            case "retry":
             case "test":
+            case "timeout":
                 return true;
             default:
                 return false;

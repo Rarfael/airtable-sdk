@@ -1,12 +1,14 @@
 
 const envlocal = __dirname + '/../../../.env.local'
-require('dotenv').config({ quiet: true, path: [envlocal] })
+require('../../utility').loadEnvLocal(envlocal)
 
 const Path = require('node:path')
 const Fs = require('node:fs')
 
 const { test, describe, afterEach } = require('node:test')
 const assert = require('node:assert')
+const { createLiveTransport } = require('../../live-runner')
+const { runLiveEntity } = require('../../live-entity')
 
 
 const { AirtableSDK, BaseFeature, stdutil, config } = require('../../..')
@@ -36,9 +38,13 @@ describe('TableEntity', async () => {
   })
 
 
-  test('basic', async () => {
+  test('basic', async (t) => {
 
+    
     const setup = basicSetup()
+    if (setup.live) {
+      return runLiveEntity(setup, {"active":true,"alias":{"field":{}},"fields":[{"active":true,"name":"description","req":false,"type":"`$STRING`","index$":0},{"active":true,"name":"id","req":false,"type":"`$STRING`","index$":1},{"active":true,"name":"name","req":false,"type":"`$STRING`","index$":2},{"active":true,"name":"primaryFieldId","req":false,"type":"`$STRING`","index$":3}],"id":{"field":"id","name":"id"},"name":"table","op":{"create":{"input":"data","name":"create","points":[{"active":true,"args":{"params":[{"active":true,"kind":"param","name":"base_id","orig":"base_id","reqd":true,"type":"`$STRING`","index$":0}]},"contract":{"id":"POST /meta/bases/{baseId}/tables","json":"{\"operationId\":\"createTable\",\"parameters\":[{\"in\":\"path\",\"name\":\"baseId\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"description\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"primaryFieldId\":{\"type\":\"string\"}},\"type\":\"object\"}}},\"required\":true},\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"description\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"primaryFieldId\":{\"type\":\"string\"}},\"type\":\"object\"}}},\"description\":\"ok\"}},\"security\":[{\"BearerAuth\":[]}],\"securitySchemes\":{\"BearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}","source":"openapi3","version":1},"kind":"http","method":"POST","orig":"/meta/bases/{baseId}/tables","rename":{"param":{"baseId":"base_id"}},"segments":[{"lit":"meta"},{"lit":"bases"},{"var":"base_id"},{"lit":"tables"}],"select":{"exist":["base_id"]},"transform":{"req":"`reqdata`","res":"`body`"},"index$":0}],"key$":"create"},"list":{"input":"data","name":"list","points":[{"active":true,"args":{"params":[{"active":true,"kind":"param","name":"base_id","orig":"base_id","reqd":true,"type":"`$STRING`","index$":0}]},"contract":{"id":"GET /meta/bases/{baseId}/tables","json":"{\"operationId\":\"listTables\",\"parameters\":[{\"in\":\"path\",\"name\":\"baseId\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"tables\":{\"items\":{\"properties\":{\"description\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"primaryFieldId\":{\"type\":\"string\"}},\"type\":\"object\"},\"type\":\"array\"}},\"type\":\"object\"}}},\"description\":\"ok\"}},\"security\":[{\"BearerAuth\":[]}],\"securitySchemes\":{\"BearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}","source":"openapi3","version":1},"kind":"http","method":"GET","orig":"/meta/bases/{baseId}/tables","rename":{"param":{"baseId":"base_id"}},"segments":[{"lit":"meta"},{"lit":"bases"},{"var":"base_id"},{"lit":"tables"}],"select":{"exist":["base_id"]},"transform":{"req":"`reqdata`","res":"`body.tables`"},"index$":0}],"key$":"list"}},"relations":{"ancestors":[["bas"]]},"key$":"table","name__orig":"table","Name":"Table","name_":"table","name-":"table","NAME":"TABLE","index$":4}, {"active":true,"entity":"table","key$":"BasicTableFlow","kind":"basic","name":"BasicTableFlow","param":{},"step":[{"active":true,"data":{},"input":{"ref":"table_ref01"},"match":{"base_id":"base01"},"op":"create","spec":[],"valid":[],"index$":0},{"active":true,"data":{},"input":{},"match":{"base_id":"base01"},"op":"list","spec":[],"valid":[{"apply":"ItemExists","def":{"ref":"table_ref01"}}],"index$":1}]}, 'Table')
+    }
     const client = setup.client
     const struct = setup.struct
 
@@ -109,7 +115,14 @@ function basicSetup(extra) {
 
   idmap = env['AIRTABLE_TEST_TABLE_ENTID']
 
-  if ('TRUE' === env.AIRTABLE_TEST_LIVE) {
+  const live = 'TRUE' === env.AIRTABLE_TEST_LIVE
+  const transport = createLiveTransport()
+  if (live) {
+    const rawIds = process.env['AIRTABLE_TEST_TABLE_ENTID']
+    idmap = rawIds && rawIds.trim() ? JSON.parse(rawIds) : {}
+    if (!idmap || Array.isArray(idmap) || typeof idmap !== 'object') {
+      throw new Error('Live ENTID must be a JSON object')
+    }
     client = new AirtableSDK(merge([
       // FIRST, so the generated fields below win: sdk-test-control.json's
       // test.client.options adds to the live client, it does not redirect it.
@@ -121,7 +134,8 @@ function basicSetup(extra) {
       // the last entry is undefined, and basicSetup is normally called with no
       // argument at all - so a bare 'extra' silently discarded the apikey and
       // server values above and handed the SDK undefined.
-      extra || {}
+      extra || {},
+      { system: { fetch: transport.fetch } }
     ]))
   }
 
@@ -133,6 +147,8 @@ function basicSetup(extra) {
     struct,
     data: entityData,
     explain: 'TRUE' === env.AIRTABLE_TEST_EXPLAIN,
+    live,
+    transport,
     now: Date.now(),
   }
 

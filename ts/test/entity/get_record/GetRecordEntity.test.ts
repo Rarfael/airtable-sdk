@@ -5,6 +5,8 @@ import * as Fs from 'node:fs'
 
 import { test, describe, afterEach } from 'node:test'
 import assert from 'node:assert'
+import { createLiveTransport } from '../../live-runner'
+import { runLiveEntity } from '../../live-entity'
 
 
 import { AirtableSDK, BaseFeature, stdutil } from '../../..'
@@ -47,16 +49,13 @@ describe('GetRecordEntity', async () => {
 
     const live = 'TRUE' === process.env.AIRTABLE_TEST_LIVE
     for (const op of ['load']) {
-      if (maybeSkipControl(t, 'entityOp', 'get_record.' + op, live)) return
+      if (!live && maybeSkipControl(t, 'entityOp', 'get_record.' + op, live)) return
     }
 
+    
     const setup = basicSetup()
-    // The basic flow consumes synthetic IDs and field values from the
-    // fixture (entity TestData.json). Those don't exist on the live API.
-    // Skip live runs unless the user provided a real ENTID env override.
-    if (setup.syntheticOnly) {
-      t.skip('live entity test uses synthetic IDs from fixture — set AIRTABLE_TEST_GET_RECORD_ENTID JSON to run live')
-      return
+    if (setup.live) {
+      return runLiveEntity(setup, {"active":true,"alias":{"field":{}},"fields":[{"active":true,"name":"id","req":false,"type":"`$STRING`","index$":0}],"id":{"field":"id","name":"id","parts":["base_id","table_id","record_id"],"sep":"/"},"name":"get_record","op":{"load":{"input":"data","name":"load","points":[{"active":true,"args":{"params":[{"active":true,"kind":"param","name":"base_id","orig":"base_id","reqd":true,"type":"`$STRING`","index$":0},{"active":true,"kind":"param","name":"record_id","orig":"record_id","reqd":true,"type":"`$STRING`","index$":1},{"active":true,"kind":"param","name":"table_id","orig":"table_id","reqd":true,"type":"`$STRING`","index$":2}]},"contract":{"id":"GET /{baseId}/{tableId}/{recordId}","json":"{\"operationId\":\"getRecord\",\"parameters\":[{\"in\":\"path\",\"name\":\"baseId\",\"required\":true,\"schema\":{\"type\":\"string\"}},{\"in\":\"path\",\"name\":\"tableId\",\"required\":true,\"schema\":{\"type\":\"string\"}},{\"in\":\"path\",\"name\":\"recordId\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"createdTime\":{\"type\":\"string\"},\"fields\":{\"type\":\"object\"},\"id\":{\"type\":\"string\"}},\"type\":\"object\"}}},\"description\":\"ok\"}},\"security\":[{\"BearerAuth\":[]}],\"securitySchemes\":{\"BearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}","source":"openapi3","version":1},"kind":"http","method":"GET","orig":"/{baseId}/{tableId}/{recordId}","rename":{"param":{"baseId":"base_id","recordId":"record_id","tableId":"table_id"}},"segments":[{"var":"base_id"},{"var":"table_id"},{"var":"record_id"}],"select":{"exist":["base_id","record_id","table_id"]},"transform":{"req":"`reqdata`","res":"`body.fields`"},"index$":0}],"key$":"load"}},"relations":{"ancestors":[]},"key$":"get_record","name__orig":"get_record","Name":"GetRecord","name_":"get_record","name-":"get-record","NAME":"GET_RECORD","index$":2}, {"active":true,"entity":"get_record","key$":"BasicGetRecordFlow","kind":"basic","name":"BasicGetRecordFlow","param":{},"step":[{"active":true,"data":{},"input":{"ref":"get_record_ref01","srcdatavar":"get_record_ref01_data","suffix":"_dt0"},"match":{"base_id":"base01","id":"get_record01","table_id":"table01"},"op":"load","spec":[],"valid":[{"apply":"TextFieldMark","def":{"mark":"Mark01-get_record_ref01"}}],"index$":0}]}, 'GetRecord')
     }
     const client = setup.client
     const struct = setup.struct
@@ -110,13 +109,6 @@ function basicSetup(extra?: any) {
       }]
     })
 
-  // Detect whether the user provided a real ENTID JSON via env var. The
-  // basic flow consumes synthetic IDs from the fixture file; without an
-  // override those synthetic IDs reach the live API and 4xx. Surface this
-  // to the test so it can skip rather than fail.
-  const idmapEnvVal = process.env['AIRTABLE_TEST_GET_RECORD_ENTID']
-  const idmapOverridden = null != idmapEnvVal && idmapEnvVal.trim().startsWith('{')
-
   const env = envOverride({
     'AIRTABLE_TEST_GET_RECORD_ENTID': idmap,
     'AIRTABLE_TEST_LIVE': 'FALSE',
@@ -128,7 +120,13 @@ function basicSetup(extra?: any) {
 
   const live = 'TRUE' === env.AIRTABLE_TEST_LIVE
 
+  const transport = createLiveTransport()
   if (live) {
+    const rawIds = process.env['AIRTABLE_TEST_GET_RECORD_ENTID']
+    idmap = rawIds && rawIds.trim() ? JSON.parse(rawIds) : {}
+    if (!idmap || Array.isArray(idmap) || typeof idmap !== 'object') {
+      throw new Error('Live ENTID must be a JSON object')
+    }
     client = new AirtableSDK(merge([
       // FIRST, so the generated fields below win: sdk-test-control.json's
       // test.client.options adds to the live client, it does not redirect it.
@@ -141,7 +139,8 @@ function basicSetup(extra?: any) {
       // argument at all - so a bare 'extra' silently discarded the apikey
       // and server values above and handed the SDK undefined. Harmless
       // while there was nothing in that object; not harmless now.
-      extra || {}
+      extra || {},
+      { system: { fetch: transport.fetch } }
     ]))
   }
 
@@ -154,7 +153,7 @@ function basicSetup(extra?: any) {
     data: entityData,
     explain: 'TRUE' === env.AIRTABLE_TEST_EXPLAIN,
     live,
-    syntheticOnly: live && !idmapOverridden,
+    transport,
     now: Date.now(),
   }
 

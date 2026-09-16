@@ -1,12 +1,14 @@
 
 const envlocal = __dirname + '/../../../.env.local'
-require('dotenv').config({ quiet: true, path: [envlocal] })
+require('../../utility').loadEnvLocal(envlocal)
 
 const Path = require('node:path')
 const Fs = require('node:fs')
 
 const { test, describe, afterEach } = require('node:test')
 const assert = require('node:assert')
+const { createLiveTransport } = require('../../live-runner')
+const { runLiveEntity } = require('../../live-entity')
 
 
 const { AirtableSDK, BaseFeature, stdutil, config } = require('../../..')
@@ -36,9 +38,13 @@ describe('CreateRecordEntity', async () => {
   })
 
 
-  test('basic', async () => {
+  test('basic', async (t) => {
 
+    
     const setup = basicSetup()
+    if (setup.live) {
+      return runLiveEntity(setup, {"active":true,"alias":{"field":{}},"fields":[{"active":true,"name":"records","req":false,"type":"`$ARRAY`","index$":0}],"name":"create_record","op":{"create":{"input":"data","name":"create","points":[{"active":true,"args":{"params":[{"active":true,"kind":"param","name":"base_id","orig":"base_id","reqd":true,"type":"`$STRING`","index$":0},{"active":true,"kind":"param","name":"table_id","orig":"table_id","reqd":true,"type":"`$STRING`","index$":1}]},"contract":{"id":"POST /{baseId}/{tableId}","json":"{\"operationId\":\"createRecords\",\"parameters\":[{\"in\":\"path\",\"name\":\"baseId\",\"required\":true,\"schema\":{\"type\":\"string\"}},{\"in\":\"path\",\"name\":\"tableId\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"records\":{\"items\":{\"properties\":{\"createdTime\":{\"type\":\"string\"},\"fields\":{\"type\":\"object\"},\"id\":{\"type\":\"string\"}},\"type\":\"object\"},\"type\":\"array\"}},\"type\":\"object\"}}},\"required\":true},\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"records\":{\"items\":{\"properties\":{\"createdTime\":{\"type\":\"string\"},\"fields\":{\"type\":\"object\"},\"id\":{\"type\":\"string\"}},\"type\":\"object\"},\"type\":\"array\"}},\"type\":\"object\"}}},\"description\":\"ok\"}},\"security\":[{\"BearerAuth\":[]}],\"securitySchemes\":{\"BearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}","source":"openapi3","version":1},"kind":"http","method":"POST","orig":"/{baseId}/{tableId}","rename":{"param":{"baseId":"base_id","tableId":"table_id"}},"segments":[{"var":"base_id"},{"var":"table_id"}],"select":{"exist":["base_id","table_id"]},"transform":{"req":"`reqdata`","res":"`body`"},"index$":0}],"key$":"create"}},"relations":{"ancestors":[]},"key$":"create_record","name__orig":"create_record","Name":"CreateRecord","name_":"create_record","name-":"create-record","NAME":"CREATE_RECORD","index$":1}, {"active":true,"entity":"create_record","key$":"BasicCreateRecordFlow","kind":"basic","name":"BasicCreateRecordFlow","param":{},"step":[{"active":true,"data":{},"input":{"ref":"create_record_ref01"},"match":{"base_id":"base01","table_id":"table01"},"op":"create","spec":[],"valid":[],"index$":0}]}, 'CreateRecord')
+    }
     const client = setup.client
     const struct = setup.struct
 
@@ -101,7 +107,14 @@ function basicSetup(extra) {
 
   idmap = env['AIRTABLE_TEST_CREATE_RECORD_ENTID']
 
-  if ('TRUE' === env.AIRTABLE_TEST_LIVE) {
+  const live = 'TRUE' === env.AIRTABLE_TEST_LIVE
+  const transport = createLiveTransport()
+  if (live) {
+    const rawIds = process.env['AIRTABLE_TEST_CREATE_RECORD_ENTID']
+    idmap = rawIds && rawIds.trim() ? JSON.parse(rawIds) : {}
+    if (!idmap || Array.isArray(idmap) || typeof idmap !== 'object') {
+      throw new Error('Live ENTID must be a JSON object')
+    }
     client = new AirtableSDK(merge([
       // FIRST, so the generated fields below win: sdk-test-control.json's
       // test.client.options adds to the live client, it does not redirect it.
@@ -113,7 +126,8 @@ function basicSetup(extra) {
       // the last entry is undefined, and basicSetup is normally called with no
       // argument at all - so a bare 'extra' silently discarded the apikey and
       // server values above and handed the SDK undefined.
-      extra || {}
+      extra || {},
+      { system: { fetch: transport.fetch } }
     ]))
   }
 
@@ -125,6 +139,8 @@ function basicSetup(extra) {
     struct,
     data: entityData,
     explain: 'TRUE' === env.AIRTABLE_TEST_EXPLAIN,
+    live,
+    transport,
     now: Date.now(),
   }
 

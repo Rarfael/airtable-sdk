@@ -40,6 +40,8 @@ const node_path_1 = __importDefault(require("node:path"));
 const Fs = __importStar(require("node:fs"));
 const node_test_1 = require("node:test");
 const node_assert_1 = __importDefault(require("node:assert"));
+const live_runner_1 = require("../../live-runner");
+const live_entity_1 = require("../../live-entity");
 const __1 = require("../../..");
 const utility_1 = require("../../utility");
 // AFTER the imports on purpose: TypeScript hoists `import` above any
@@ -59,16 +61,12 @@ const utility_1 = require("../../utility");
     (0, node_test_1.test)('basic', async (t) => {
         const live = 'TRUE' === process.env.AIRTABLE_TEST_LIVE;
         for (const op of ['create', 'list']) {
-            if ((0, utility_1.maybeSkipControl)(t, 'entityOp', 'table.' + op, live))
+            if (!live && (0, utility_1.maybeSkipControl)(t, 'entityOp', 'table.' + op, live))
                 return;
         }
         const setup = basicSetup();
-        // The basic flow consumes synthetic IDs and field values from the
-        // fixture (entity TestData.json). Those don't exist on the live API.
-        // Skip live runs unless the user provided a real ENTID env override.
-        if (setup.syntheticOnly) {
-            t.skip('live entity test uses synthetic IDs from fixture — set AIRTABLE_TEST_TABLE_ENTID JSON to run live');
-            return;
+        if (setup.live) {
+            return (0, live_entity_1.runLiveEntity)(setup, { "active": true, "alias": { "field": {} }, "fields": [{ "active": true, "name": "description", "req": false, "type": "`$STRING`", "index$": 0 }, { "active": true, "name": "id", "req": false, "type": "`$STRING`", "index$": 1 }, { "active": true, "name": "name", "req": false, "type": "`$STRING`", "index$": 2 }, { "active": true, "name": "primaryFieldId", "req": false, "type": "`$STRING`", "index$": 3 }], "id": { "field": "id", "name": "id" }, "name": "table", "op": { "create": { "input": "data", "name": "create", "points": [{ "active": true, "args": { "params": [{ "active": true, "kind": "param", "name": "base_id", "orig": "base_id", "reqd": true, "type": "`$STRING`", "index$": 0 }] }, "contract": { "id": "POST /meta/bases/{baseId}/tables", "json": "{\"operationId\":\"createTable\",\"parameters\":[{\"in\":\"path\",\"name\":\"baseId\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"description\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"primaryFieldId\":{\"type\":\"string\"}},\"type\":\"object\"}}},\"required\":true},\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"description\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"primaryFieldId\":{\"type\":\"string\"}},\"type\":\"object\"}}},\"description\":\"ok\"}},\"security\":[{\"BearerAuth\":[]}],\"securitySchemes\":{\"BearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}", "source": "openapi3", "version": 1 }, "kind": "http", "method": "POST", "orig": "/meta/bases/{baseId}/tables", "rename": { "param": { "baseId": "base_id" } }, "segments": [{ "lit": "meta" }, { "lit": "bases" }, { "var": "base_id" }, { "lit": "tables" }], "select": { "exist": ["base_id"] }, "transform": { "req": "`reqdata`", "res": "`body`" }, "index$": 0 }], "key$": "create" }, "list": { "input": "data", "name": "list", "points": [{ "active": true, "args": { "params": [{ "active": true, "kind": "param", "name": "base_id", "orig": "base_id", "reqd": true, "type": "`$STRING`", "index$": 0 }] }, "contract": { "id": "GET /meta/bases/{baseId}/tables", "json": "{\"operationId\":\"listTables\",\"parameters\":[{\"in\":\"path\",\"name\":\"baseId\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"protocol\":\"http\",\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"tables\":{\"items\":{\"properties\":{\"description\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"primaryFieldId\":{\"type\":\"string\"}},\"type\":\"object\"},\"type\":\"array\"}},\"type\":\"object\"}}},\"description\":\"ok\"}},\"security\":[{\"BearerAuth\":[]}],\"securitySchemes\":{\"BearerAuth\":{\"scheme\":\"bearer\",\"type\":\"http\"}},\"securitySource\":\"definition\"}", "source": "openapi3", "version": 1 }, "kind": "http", "method": "GET", "orig": "/meta/bases/{baseId}/tables", "rename": { "param": { "baseId": "base_id" } }, "segments": [{ "lit": "meta" }, { "lit": "bases" }, { "var": "base_id" }, { "lit": "tables" }], "select": { "exist": ["base_id"] }, "transform": { "req": "`reqdata`", "res": "`body.tables`" }, "index$": 0 }], "key$": "list" } }, "relations": { "ancestors": [["bas"]] }, "key$": "table", "name__orig": "table", "Name": "Table", "name_": "table", "name-": "table", "NAME": "TABLE", "index$": 4 }, { "active": true, "entity": "table", "key$": "BasicTableFlow", "kind": "basic", "name": "BasicTableFlow", "param": {}, "step": [{ "active": true, "data": {}, "input": { "ref": "table_ref01" }, "match": { "base_id": "base01" }, "op": "create", "spec": [], "valid": [], "index$": 0 }, { "active": true, "data": {}, "input": {}, "match": { "base_id": "base01" }, "op": "list", "spec": [], "valid": [{ "apply": "ItemExists", "def": { "ref": "table_ref01" } }], "index$": 1 }] }, 'Table');
         }
         const client = setup.client;
         const struct = setup.struct;
@@ -107,12 +105,6 @@ function basicSetup(extra) {
                 '`$VAL`': ['`$FORMAT`', 'upper', '`$COPY`']
             }]
     });
-    // Detect whether the user provided a real ENTID JSON via env var. The
-    // basic flow consumes synthetic IDs from the fixture file; without an
-    // override those synthetic IDs reach the live API and 4xx. Surface this
-    // to the test so it can skip rather than fail.
-    const idmapEnvVal = process.env['AIRTABLE_TEST_TABLE_ENTID'];
-    const idmapOverridden = null != idmapEnvVal && idmapEnvVal.trim().startsWith('{');
     const env = (0, utility_1.envOverride)({
         'AIRTABLE_TEST_TABLE_ENTID': idmap,
         'AIRTABLE_TEST_LIVE': 'FALSE',
@@ -121,7 +113,13 @@ function basicSetup(extra) {
     });
     idmap = env['AIRTABLE_TEST_TABLE_ENTID'];
     const live = 'TRUE' === env.AIRTABLE_TEST_LIVE;
+    const transport = (0, live_runner_1.createLiveTransport)();
     if (live) {
+        const rawIds = process.env['AIRTABLE_TEST_TABLE_ENTID'];
+        idmap = rawIds && rawIds.trim() ? JSON.parse(rawIds) : {};
+        if (!idmap || Array.isArray(idmap) || typeof idmap !== 'object') {
+            throw new Error('Live ENTID must be a JSON object');
+        }
         client = new __1.AirtableSDK(merge([
             // FIRST, so the generated fields below win: sdk-test-control.json's
             // test.client.options adds to the live client, it does not redirect it.
@@ -134,7 +132,8 @@ function basicSetup(extra) {
             // argument at all - so a bare 'extra' silently discarded the apikey
             // and server values above and handed the SDK undefined. Harmless
             // while there was nothing in that object; not harmless now.
-            extra || {}
+            extra || {},
+            { system: { fetch: transport.fetch } }
         ]));
     }
     const setup = {
@@ -146,7 +145,7 @@ function basicSetup(extra) {
         data: entityData,
         explain: 'TRUE' === env.AIRTABLE_TEST_EXPLAIN,
         live,
-        syntheticOnly: live && !idmapOverridden,
+        transport,
         now: Date.now(),
     };
     return setup;
