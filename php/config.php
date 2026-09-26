@@ -190,14 +190,17 @@ class AirtableConfig
           'fields' => [
             [
               'name' => 'id',
+              'title' => 'Id',
               'type' => '`$STRING`',
             ],
             [
               'name' => 'name',
+              'title' => 'Name',
               'type' => '`$STRING`',
             ],
             [
               'name' => 'permissionLevel',
+              'title' => 'Permission Level',
               'type' => '`$STRING`',
             ],
           ],
@@ -212,7 +215,6 @@ class AirtableConfig
               'name' => 'list',
               'points' => [
                 [
-                  'args' => [],
                   'kind' => 'http',
                   'method' => 'GET',
                   'orig' => '/meta/bases',
@@ -224,15 +226,17 @@ class AirtableConfig
                       'lit' => 'bases',
                     ],
                   ],
-                  'select' => [],
-                  'transform' => [
-                    'req' => '`reqdata`',
-                    'res' => '`body.bases`',
-                  ],
                   'parts' => [
                     'meta',
                     'bases',
                   ],
+                  'rename' => [],
+                  'transform' => [
+                    'req' => '`reqdata`',
+                    'res' => '`body.bases`',
+                  ],
+                  'args' => [],
+                  'select' => [],
                 ],
               ],
             ],
@@ -245,6 +249,7 @@ class AirtableConfig
           'fields' => [
             [
               'name' => 'records',
+              'title' => 'Records',
               'type' => '`$ARRAY`',
             ],
           ],
@@ -255,33 +260,9 @@ class AirtableConfig
               'name' => 'create',
               'points' => [
                 [
-                  'args' => [
-                    'params' => [
-                      [
-                        'kind' => 'param',
-                        'name' => 'base_id',
-                        'orig' => 'base_id',
-                        'reqd' => true,
-                        'type' => '`$STRING`',
-                      ],
-                      [
-                        'kind' => 'param',
-                        'name' => 'table_id',
-                        'orig' => 'table_id',
-                        'reqd' => true,
-                        'type' => '`$STRING`',
-                      ],
-                    ],
-                  ],
                   'kind' => 'http',
                   'method' => 'POST',
                   'orig' => '/{baseId}/{tableId}',
-                  'rename' => [
-                    'param' => [
-                      'baseId' => 'base_id',
-                      'tableId' => 'table_id',
-                    ],
-                  ],
                   'segments' => [
                     [
                       'var' => 'base_id',
@@ -290,19 +271,43 @@ class AirtableConfig
                       'var' => 'table_id',
                     ],
                   ],
-                  'select' => [
-                    'exist' => [
-                      'base_id',
-                      'table_id',
+                  'parts' => [
+                    '{base_id}',
+                    '{table_id}',
+                  ],
+                  'rename' => [
+                    'param' => [
+                      'baseId' => 'base_id',
+                      'tableId' => 'table_id',
                     ],
                   ],
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body`',
                   ],
-                  'parts' => [
-                    '{base_id}',
-                    '{table_id}',
+                  'args' => [
+                    'params' => [
+                      [
+                        'name' => 'base_id',
+                        'orig' => 'base_id',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                      ],
+                      [
+                        'name' => 'table_id',
+                        'orig' => 'table_id',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                      ],
+                    ],
+                  ],
+                  'select' => [
+                    'exist' => [
+                      'base_id',
+                      'table_id',
+                    ],
                   ],
                 ],
               ],
@@ -316,6 +321,7 @@ class AirtableConfig
           'fields' => [
             [
               'name' => 'id',
+              'title' => 'Id',
               'type' => '`$STRING`',
             ],
           ],
@@ -336,41 +342,9 @@ class AirtableConfig
               'name' => 'load',
               'points' => [
                 [
-                  'args' => [
-                    'params' => [
-                      [
-                        'kind' => 'param',
-                        'name' => 'base_id',
-                        'orig' => 'base_id',
-                        'reqd' => true,
-                        'type' => '`$STRING`',
-                      ],
-                      [
-                        'kind' => 'param',
-                        'name' => 'record_id',
-                        'orig' => 'record_id',
-                        'reqd' => true,
-                        'type' => '`$STRING`',
-                      ],
-                      [
-                        'kind' => 'param',
-                        'name' => 'table_id',
-                        'orig' => 'table_id',
-                        'reqd' => true,
-                        'type' => '`$STRING`',
-                      ],
-                    ],
-                  ],
                   'kind' => 'http',
                   'method' => 'GET',
                   'orig' => '/{baseId}/{tableId}/{recordId}',
-                  'rename' => [
-                    'param' => [
-                      'baseId' => 'base_id',
-                      'recordId' => 'record_id',
-                      'tableId' => 'table_id',
-                    ],
-                  ],
                   'segments' => [
                     [
                       'var' => 'base_id',
@@ -382,21 +356,53 @@ class AirtableConfig
                       'var' => 'record_id',
                     ],
                   ],
-                  'select' => [
-                    'exist' => [
-                      'base_id',
-                      'record_id',
-                      'table_id',
+                  'parts' => [
+                    '{base_id}',
+                    '{table_id}',
+                    '{record_id}',
+                  ],
+                  'rename' => [
+                    'param' => [
+                      'baseId' => 'base_id',
+                      'recordId' => 'record_id',
+                      'tableId' => 'table_id',
                     ],
                   ],
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body.fields`',
                   ],
-                  'parts' => [
-                    '{base_id}',
-                    '{table_id}',
-                    '{record_id}',
+                  'args' => [
+                    'params' => [
+                      [
+                        'name' => 'base_id',
+                        'orig' => 'base_id',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                      ],
+                      [
+                        'name' => 'record_id',
+                        'orig' => 'record_id',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                      ],
+                      [
+                        'name' => 'table_id',
+                        'orig' => 'table_id',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                      ],
+                    ],
+                  ],
+                  'select' => [
+                    'exist' => [
+                      'base_id',
+                      'record_id',
+                      'table_id',
+                    ],
                   ],
                 ],
               ],
@@ -410,14 +416,17 @@ class AirtableConfig
           'fields' => [
             [
               'name' => 'createdTime',
+              'title' => 'Created Time',
               'type' => '`$STRING`',
             ],
             [
               'name' => 'fields',
+              'title' => 'Fields',
               'type' => '`$OBJECT`',
             ],
             [
               'name' => 'id',
+              'title' => 'Id',
               'type' => '`$STRING`',
             ],
           ],
@@ -432,33 +441,9 @@ class AirtableConfig
               'name' => 'list',
               'points' => [
                 [
-                  'args' => [
-                    'params' => [
-                      [
-                        'kind' => 'param',
-                        'name' => 'base_id',
-                        'orig' => 'base_id',
-                        'reqd' => true,
-                        'type' => '`$STRING`',
-                      ],
-                      [
-                        'kind' => 'param',
-                        'name' => 'table_id',
-                        'orig' => 'table_id',
-                        'reqd' => true,
-                        'type' => '`$STRING`',
-                      ],
-                    ],
-                  ],
                   'kind' => 'http',
                   'method' => 'GET',
                   'orig' => '/{baseId}/{tableId}',
-                  'rename' => [
-                    'param' => [
-                      'baseId' => 'base_id',
-                      'tableId' => 'table_id',
-                    ],
-                  ],
                   'segments' => [
                     [
                       'var' => 'base_id',
@@ -467,19 +452,43 @@ class AirtableConfig
                       'var' => 'table_id',
                     ],
                   ],
-                  'select' => [
-                    'exist' => [
-                      'base_id',
-                      'table_id',
+                  'parts' => [
+                    '{base_id}',
+                    '{table_id}',
+                  ],
+                  'rename' => [
+                    'param' => [
+                      'baseId' => 'base_id',
+                      'tableId' => 'table_id',
                     ],
                   ],
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body.records`',
                   ],
-                  'parts' => [
-                    '{base_id}',
-                    '{table_id}',
+                  'args' => [
+                    'params' => [
+                      [
+                        'name' => 'base_id',
+                        'orig' => 'base_id',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                      ],
+                      [
+                        'name' => 'table_id',
+                        'orig' => 'table_id',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                      ],
+                    ],
+                  ],
+                  'select' => [
+                    'exist' => [
+                      'base_id',
+                      'table_id',
+                    ],
                   ],
                 ],
               ],
@@ -493,18 +502,22 @@ class AirtableConfig
           'fields' => [
             [
               'name' => 'description',
+              'title' => 'Description',
               'type' => '`$STRING`',
             ],
             [
               'name' => 'id',
+              'title' => 'Id',
               'type' => '`$STRING`',
             ],
             [
               'name' => 'name',
+              'title' => 'Name',
               'type' => '`$STRING`',
             ],
             [
               'name' => 'primaryFieldId',
+              'title' => 'Primary Field Id',
               'type' => '`$STRING`',
             ],
           ],
@@ -519,25 +532,9 @@ class AirtableConfig
               'name' => 'create',
               'points' => [
                 [
-                  'args' => [
-                    'params' => [
-                      [
-                        'kind' => 'param',
-                        'name' => 'base_id',
-                        'orig' => 'base_id',
-                        'reqd' => true,
-                        'type' => '`$STRING`',
-                      ],
-                    ],
-                  ],
                   'kind' => 'http',
                   'method' => 'POST',
                   'orig' => '/meta/bases/{baseId}/tables',
-                  'rename' => [
-                    'param' => [
-                      'baseId' => 'base_id',
-                    ],
-                  ],
                   'segments' => [
                     [
                       'lit' => 'meta',
@@ -552,20 +549,36 @@ class AirtableConfig
                       'lit' => 'tables',
                     ],
                   ],
-                  'select' => [
-                    'exist' => [
-                      'base_id',
+                  'parts' => [
+                    'meta',
+                    'bases',
+                    '{base_id}',
+                    'tables',
+                  ],
+                  'rename' => [
+                    'param' => [
+                      'baseId' => 'base_id',
                     ],
                   ],
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body`',
                   ],
-                  'parts' => [
-                    'meta',
-                    'bases',
-                    '{base_id}',
-                    'tables',
+                  'args' => [
+                    'params' => [
+                      [
+                        'name' => 'base_id',
+                        'orig' => 'base_id',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                      ],
+                    ],
+                  ],
+                  'select' => [
+                    'exist' => [
+                      'base_id',
+                    ],
                   ],
                 ],
               ],
@@ -575,25 +588,9 @@ class AirtableConfig
               'name' => 'list',
               'points' => [
                 [
-                  'args' => [
-                    'params' => [
-                      [
-                        'kind' => 'param',
-                        'name' => 'base_id',
-                        'orig' => 'base_id',
-                        'reqd' => true,
-                        'type' => '`$STRING`',
-                      ],
-                    ],
-                  ],
                   'kind' => 'http',
                   'method' => 'GET',
                   'orig' => '/meta/bases/{baseId}/tables',
-                  'rename' => [
-                    'param' => [
-                      'baseId' => 'base_id',
-                    ],
-                  ],
                   'segments' => [
                     [
                       'lit' => 'meta',
@@ -608,20 +605,36 @@ class AirtableConfig
                       'lit' => 'tables',
                     ],
                   ],
-                  'select' => [
-                    'exist' => [
-                      'base_id',
+                  'parts' => [
+                    'meta',
+                    'bases',
+                    '{base_id}',
+                    'tables',
+                  ],
+                  'rename' => [
+                    'param' => [
+                      'baseId' => 'base_id',
                     ],
                   ],
                   'transform' => [
                     'req' => '`reqdata`',
                     'res' => '`body.tables`',
                   ],
-                  'parts' => [
-                    'meta',
-                    'bases',
-                    '{base_id}',
-                    'tables',
+                  'args' => [
+                    'params' => [
+                      [
+                        'name' => 'base_id',
+                        'orig' => 'base_id',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                      ],
+                    ],
+                  ],
+                  'select' => [
+                    'exist' => [
+                      'base_id',
+                    ],
                   ],
                 ],
               ],
@@ -630,7 +643,7 @@ class AirtableConfig
           'relations' => [
             'ancestors' => [
               [
-                'bas',
+                '$.main.kit.entity.base',
               ],
             ],
           ],

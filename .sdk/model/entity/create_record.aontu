@@ -1,0 +1,78 @@
+# Entity: create_record
+
+main: kit: entity: create_record: {
+
+  alias: field: {}
+
+  fields: {
+    records: {
+      h: "Records"
+      n: "records"
+      r: false
+      t: "`$ARRAY`"
+    }
+  }
+
+  name: "create_record"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /{baseId}/{tableId}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "base_id"
+                or: "base_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "table_id"
+                or: "table_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/{baseId}/{tableId}"
+          q: {
+            exist: [
+              "base_id"
+              "table_id"
+            ]
+          }
+          r: {
+            param: {
+              baseId: "base_id"
+              tableId: "table_id"
+            }
+          }
+          s: [
+            {
+              var: "base_id"
+            }
+            {
+              var: "table_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

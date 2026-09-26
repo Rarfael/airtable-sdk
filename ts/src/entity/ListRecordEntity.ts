@@ -19,7 +19,6 @@ import type {
   ListRecordListMatch,
 } from '../AirtableTypes'
 
-// TODO: needs Entity superclass
 class ListRecordEntity extends AirtableEntityBase<ListRecord> {
 
   constructor(client: AirtableSDK, entopts: any) {

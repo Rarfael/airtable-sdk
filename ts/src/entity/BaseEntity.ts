@@ -19,7 +19,6 @@ import type {
   BaseListMatch,
 } from '../AirtableTypes'
 
-// TODO: needs Entity superclass
 class BaseEntity extends AirtableEntityBase<Base> {
 
   constructor(client: AirtableSDK, entopts: any) {

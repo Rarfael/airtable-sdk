@@ -1,0 +1,65 @@
+# Entity: base
+
+main: kit: entity: base: {
+
+  alias: field: {}
+
+  fields: {
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: false
+      t: "`$STRING`"
+    }
+    permissionLevel: {
+      h: "Permission Level"
+      n: "permissionLevel"
+      r: false
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "base"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /meta/bases"
+            source: "openapi3"
+            version: 2
+          }
+          m: "GET"
+          o: "/meta/bases"
+          s: [
+            {
+              lit: "meta"
+            }
+            {
+              lit: "bases"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.bases`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

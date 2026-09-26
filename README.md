@@ -12,7 +12,7 @@ Learn more about Voxgig SDKs at [voxgig.com/sdk](https://voxgig.com/sdk/).
 
 > TypeScript, Python, PHP, Golang, Lua, JavaScript SDKs, a CLI with an interactive REPL, and an MCP server for AI agents — all generated from one OpenAPI spec by [@voxgig/sdkgen](https://github.com/voxgig/sdkgen).
 
-> **Features:** `debug`, `idempotency`, `metrics`, `paging`, `ratelimit`, `retry`, `test`, `timeout` — opt-in,
+> **Features:** `undefined`, `undefined`, `undefined`, `undefined`, `undefined`, `undefined`, `undefined`, `undefined` — opt-in,
 > inactive until switched on, and configured per client. See the Features
 > section of any SDK README below for what each one does.
 
@@ -103,12 +103,12 @@ console.log(bases)
 
 | Language | Package | Install |
 | --- | --- | --- |
-| TypeScript | `@voxgig-sdk/airtable` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/releases) |
-| Python | `voxgig-sdk-airtable` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/releases) |
-| PHP | `voxgig-sdk/airtable` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/releases) |
+| TypeScript | `@voxgig-sdk/airtable-sdk` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/tags) |
+| Python | `voxgig-sdk-airtable-sdk` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/tags) |
+| PHP | `voxgig-sdk/airtable-sdk` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/tags) |
 | Golang | `github.com/voxgig-sdk/airtable-sdk/go` | `go get github.com/voxgig-sdk/airtable-sdk/go@latest` |
-| Lua | `voxgig-sdk-airtable` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/releases) |
-| JavaScript | `@voxgig-sdk/airtable-js` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/releases) |
+| Lua | `voxgig-sdk-airtable-sdk` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/tags) |
+| JavaScript | `@voxgig-sdk/airtable-sdk-js` | publish pending — [install from git tag](https://github.com/voxgig-sdk/airtable-sdk/tags) |
 | Go CLI | `github.com/voxgig-sdk/airtable-sdk/go-cli` | `go install github.com/voxgig-sdk/airtable-sdk/go-cli/cmd/airtable@latest` |
 | Go MCP server | `github.com/voxgig-sdk/airtable-sdk/go-mcp` | `go get github.com/voxgig-sdk/airtable-sdk/go-mcp@latest` |
 
@@ -117,7 +117,7 @@ console.log(bases)
 ### TypeScript
 
 ```ts
-import { AirtableSDK } from '@voxgig-sdk/airtable'
+import { AirtableSDK } from '@voxgig-sdk/airtable-sdk'
 
 const client = new AirtableSDK({
   apikey: process.env.AIRTABLE_APIKEY,
@@ -244,7 +244,7 @@ print(bases)
 ### JavaScript
 
 ```js
-const { AirtableSDK } = require('@voxgig-sdk/airtable-js')
+const { AirtableSDK } = require('@voxgig-sdk/airtable-sdk-js')
 
 const client = new AirtableSDK({
   apikey: process.env.AIRTABLE_APIKEY,
@@ -360,14 +360,14 @@ forking the SDK.
 
 | Feature | Purpose |
 | --- | --- |
-| **DebugFeature** | Request/response capture ring buffer for debugging |
-| **IdempotencyFeature** | Idempotency keys for safe retries of mutating operations |
-| **MetricsFeature** | Statistics capture: per-operation counters and latency |
-| **PagingFeature** | Pagination signals for list operations |
-| **RatelimitFeature** | Client-side rate limiting via a token bucket |
-| **RetryFeature** | Automatic retry of transient failures with exponential backoff |
-| **TestFeature** | In-memory mock transport for testing without a live server |
-| **TimeoutFeature** | Per-request timeout with transport abort |
+| **DebugFeature** | Debug capture |
+| **IdempotencyFeature** | Idempotency |
+| **MetricsFeature** | Metrics |
+| **PagingFeature** | Paging |
+| **RatelimitFeature** | Rate limiting |
+| **RetryFeature** | Retry |
+| **TestFeature** | Test transport |
+| **TimeoutFeature** | Timeout |
 
 Pass custom features via the `extend` option at construction time.
 

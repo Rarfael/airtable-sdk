@@ -1,7 +1,7 @@
 // Typed models for the Airtable SDK.
 //
-// GENERATED from the API model: main.kit.entity.<e>.fields[] and per-op
-// params (op.<name>.points[].args.params[]). Field/param types come from the
+// GENERATED from the API model: main.kit.entity.<e>.fields{} and per-op
+// params (op.<name>.points[].g.params[]). Field/param types come from the
 // canonical type sentinels via @voxgig/sdkgen canonToType (source of truth:
 // @voxgig/apidef VALID_CANON). Do not edit by hand.
 package entity
@@ -14,9 +14,6 @@ import (
 
 // Base is the typed data model for the base entity.
 type Base struct {
-	Id *string `json:"id,omitempty"`
-	Name *string `json:"name,omitempty"`
-	PermissionLevel *string `json:"permissionLevel,omitempty"`
 }
 
 // BaseListMatch is the typed request payload for Base.ListTyped.
@@ -28,7 +25,6 @@ type BaseListMatch struct {
 
 // CreateRecord is the typed data model for the create_record entity.
 type CreateRecord struct {
-	Records *[]any `json:"records,omitempty"`
 }
 
 // CreateRecordCreateData is the typed request payload for CreateRecord.CreateTyped.
@@ -40,7 +36,6 @@ type CreateRecordCreateData struct {
 
 // GetRecord is the typed data model for the get_record entity.
 type GetRecord struct {
-	Id *string `json:"id,omitempty"`
 }
 
 // GetRecordLoadMatch is the typed request payload for GetRecord.LoadTyped.
@@ -52,9 +47,6 @@ type GetRecordLoadMatch struct {
 
 // ListRecord is the typed data model for the list_record entity.
 type ListRecord struct {
-	CreatedTime *string `json:"createdTime,omitempty"`
-	Fields *map[string]any `json:"fields,omitempty"`
-	Id *string `json:"id,omitempty"`
 }
 
 // ListRecordListMatch is the typed request payload for ListRecord.ListTyped.
@@ -65,10 +57,6 @@ type ListRecordListMatch struct {
 
 // Table is the typed data model for the table entity.
 type Table struct {
-	Description *string `json:"description,omitempty"`
-	Id *string `json:"id,omitempty"`
-	Name *string `json:"name,omitempty"`
-	PrimaryFieldId *string `json:"primaryFieldId,omitempty"`
 }
 
 // TableListMatch is the typed request payload for Table.ListTyped.

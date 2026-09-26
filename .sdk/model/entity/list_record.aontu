@@ -1,0 +1,95 @@
+# Entity: list_record
+
+main: kit: entity: list_record: {
+
+  alias: field: {}
+
+  fields: {
+    createdTime: {
+      h: "Created Time"
+      n: "createdTime"
+      r: false
+      t: "`$STRING`"
+    }
+    fields: {
+      h: "Fields"
+      n: "fields"
+      r: false
+      t: "`$OBJECT`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "list_record"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /{baseId}/{tableId}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "base_id"
+                or: "base_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "table_id"
+                or: "table_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/{baseId}/{tableId}"
+          q: {
+            exist: [
+              "base_id"
+              "table_id"
+            ]
+          }
+          r: {
+            param: {
+              baseId: "base_id"
+              tableId: "table_id"
+            }
+          }
+          s: [
+            {
+              var: "base_id"
+            }
+            {
+              var: "table_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.records`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

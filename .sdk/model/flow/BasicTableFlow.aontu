@@ -1,0 +1,38 @@
+# BasicTableFlow
+
+main: kit: flow: BasicTableFlow:
+{
+  entity: "table",
+  kind: "basic",
+  name: "BasicTableFlow",
+  step: [
+    {
+      i: {
+        ref: "table_ref01"
+      }
+
+      m: {
+        base_id: "base01"
+      }
+
+      o: "create"
+    }
+
+    {
+      m: {
+        base_id: "base01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "table_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicTableFlow"
+}

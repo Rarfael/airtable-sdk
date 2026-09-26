@@ -162,7 +162,7 @@ func tableBasicSetup(extra map[string]any) *entityTestSetup {
 
 	// Generate idmap via transform, matching TS pattern.
 	idmap, _ := vs.Transform(
-		[]any{"table01", "table02", "table03", "bas01", "bas02", "bas03", "base01"},
+		[]any{"table01", "table02", "table03", "base01", "base02", "base03"},
 		map[string]any{
 			"`$PACK`": []any{"", map[string]any{
 				"`$KEY`": "`$COPY`",

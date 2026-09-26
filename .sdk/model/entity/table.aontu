@@ -1,0 +1,154 @@
+# Entity: table
+
+main: kit: entity: table: {
+
+  alias: field: {}
+
+  fields: {
+    description: {
+      h: "Description"
+      n: "description"
+      r: false
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: false
+      t: "`$STRING`"
+    }
+    primaryFieldId: {
+      h: "Primary Field Id"
+      n: "primaryFieldId"
+      r: false
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "table"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /meta/bases/{baseId}/tables"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "base_id"
+                or: "base_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/meta/bases/{baseId}/tables"
+          q: {
+            exist: [
+              "base_id"
+            ]
+          }
+          r: {
+            param: {
+              baseId: "base_id"
+            }
+          }
+          s: [
+            {
+              lit: "meta"
+            }
+            {
+              lit: "bases"
+            }
+            {
+              var: "base_id"
+            }
+            {
+              lit: "tables"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /meta/bases/{baseId}/tables"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "base_id"
+                or: "base_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/meta/bases/{baseId}/tables"
+          q: {
+            exist: [
+              "base_id"
+            ]
+          }
+          r: {
+            param: {
+              baseId: "base_id"
+            }
+          }
+          s: [
+            {
+              lit: "meta"
+            }
+            {
+              lit: "bases"
+            }
+            {
+              var: "base_id"
+            }
+            {
+              lit: "tables"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.tables`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.base")]
+  ]
+
+}

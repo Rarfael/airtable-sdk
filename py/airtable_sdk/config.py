@@ -193,14 +193,17 @@ def make_config():
         "fields": [
           {
             "name": "id",
+            "title": "Id",
             "type": "`$STRING`",
           },
           {
             "name": "name",
+            "title": "Name",
             "type": "`$STRING`",
           },
           {
             "name": "permissionLevel",
+            "title": "Permission Level",
             "type": "`$STRING`",
           },
         ],
@@ -215,7 +218,6 @@ def make_config():
             "name": "list",
             "points": [
               {
-                "args": {},
                 "kind": "http",
                 "method": "GET",
                 "orig": "/meta/bases",
@@ -227,15 +229,17 @@ def make_config():
                     "lit": "bases",
                   },
                 ],
-                "select": {},
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body.bases`",
-                },
                 "parts": [
                   "meta",
                   "bases",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body.bases`",
+                },
+                "args": {},
+                "select": {},
               },
             ],
           },
@@ -248,6 +252,7 @@ def make_config():
         "fields": [
           {
             "name": "records",
+            "title": "Records",
             "type": "`$ARRAY`",
           },
         ],
@@ -258,33 +263,9 @@ def make_config():
             "name": "create",
             "points": [
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "base_id",
-                      "orig": "base_id",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "param",
-                      "name": "table_id",
-                      "orig": "table_id",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "POST",
                 "orig": "/{baseId}/{tableId}",
-                "rename": {
-                  "param": {
-                    "baseId": "base_id",
-                    "tableId": "table_id",
-                  },
-                },
                 "segments": [
                   {
                     "var": "base_id",
@@ -293,20 +274,44 @@ def make_config():
                     "var": "table_id",
                   },
                 ],
+                "parts": [
+                  "{base_id}",
+                  "{table_id}",
+                ],
+                "rename": {
+                  "param": {
+                    "baseId": "base_id",
+                    "tableId": "table_id",
+                  },
+                },
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "base_id",
+                      "orig": "base_id",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                    {
+                      "name": "table_id",
+                      "orig": "table_id",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
                 "select": {
                   "exist": [
                     "base_id",
                     "table_id",
                   ],
                 },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
-                "parts": [
-                  "{base_id}",
-                  "{table_id}",
-                ],
               },
             ],
           },
@@ -319,6 +324,7 @@ def make_config():
         "fields": [
           {
             "name": "id",
+            "title": "Id",
             "type": "`$STRING`",
           },
         ],
@@ -339,41 +345,9 @@ def make_config():
             "name": "load",
             "points": [
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "base_id",
-                      "orig": "base_id",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "param",
-                      "name": "record_id",
-                      "orig": "record_id",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "param",
-                      "name": "table_id",
-                      "orig": "table_id",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/{baseId}/{tableId}/{recordId}",
-                "rename": {
-                  "param": {
-                    "baseId": "base_id",
-                    "recordId": "record_id",
-                    "tableId": "table_id",
-                  },
-                },
                 "segments": [
                   {
                     "var": "base_id",
@@ -385,6 +359,47 @@ def make_config():
                     "var": "record_id",
                   },
                 ],
+                "parts": [
+                  "{base_id}",
+                  "{table_id}",
+                  "{record_id}",
+                ],
+                "rename": {
+                  "param": {
+                    "baseId": "base_id",
+                    "recordId": "record_id",
+                    "tableId": "table_id",
+                  },
+                },
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body.fields`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "base_id",
+                      "orig": "base_id",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                    {
+                      "name": "record_id",
+                      "orig": "record_id",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                    {
+                      "name": "table_id",
+                      "orig": "table_id",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
                 "select": {
                   "exist": [
                     "base_id",
@@ -392,15 +407,6 @@ def make_config():
                     "table_id",
                   ],
                 },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body.fields`",
-                },
-                "parts": [
-                  "{base_id}",
-                  "{table_id}",
-                  "{record_id}",
-                ],
               },
             ],
           },
@@ -413,14 +419,17 @@ def make_config():
         "fields": [
           {
             "name": "createdTime",
+            "title": "Created Time",
             "type": "`$STRING`",
           },
           {
             "name": "fields",
+            "title": "Fields",
             "type": "`$OBJECT`",
           },
           {
             "name": "id",
+            "title": "Id",
             "type": "`$STRING`",
           },
         ],
@@ -435,33 +444,9 @@ def make_config():
             "name": "list",
             "points": [
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "base_id",
-                      "orig": "base_id",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "param",
-                      "name": "table_id",
-                      "orig": "table_id",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/{baseId}/{tableId}",
-                "rename": {
-                  "param": {
-                    "baseId": "base_id",
-                    "tableId": "table_id",
-                  },
-                },
                 "segments": [
                   {
                     "var": "base_id",
@@ -470,20 +455,44 @@ def make_config():
                     "var": "table_id",
                   },
                 ],
+                "parts": [
+                  "{base_id}",
+                  "{table_id}",
+                ],
+                "rename": {
+                  "param": {
+                    "baseId": "base_id",
+                    "tableId": "table_id",
+                  },
+                },
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body.records`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "base_id",
+                      "orig": "base_id",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                    {
+                      "name": "table_id",
+                      "orig": "table_id",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
                 "select": {
                   "exist": [
                     "base_id",
                     "table_id",
                   ],
                 },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body.records`",
-                },
-                "parts": [
-                  "{base_id}",
-                  "{table_id}",
-                ],
               },
             ],
           },
@@ -496,18 +505,22 @@ def make_config():
         "fields": [
           {
             "name": "description",
+            "title": "Description",
             "type": "`$STRING`",
           },
           {
             "name": "id",
+            "title": "Id",
             "type": "`$STRING`",
           },
           {
             "name": "name",
+            "title": "Name",
             "type": "`$STRING`",
           },
           {
             "name": "primaryFieldId",
+            "title": "Primary Field Id",
             "type": "`$STRING`",
           },
         ],
@@ -522,25 +535,9 @@ def make_config():
             "name": "create",
             "points": [
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "base_id",
-                      "orig": "base_id",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "POST",
                 "orig": "/meta/bases/{baseId}/tables",
-                "rename": {
-                  "param": {
-                    "baseId": "base_id",
-                  },
-                },
                 "segments": [
                   {
                     "lit": "meta",
@@ -555,21 +552,37 @@ def make_config():
                     "lit": "tables",
                   },
                 ],
-                "select": {
-                  "exist": [
-                    "base_id",
-                  ],
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "meta",
                   "bases",
                   "{base_id}",
                   "tables",
                 ],
+                "rename": {
+                  "param": {
+                    "baseId": "base_id",
+                  },
+                },
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "base_id",
+                      "orig": "base_id",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
+                "select": {
+                  "exist": [
+                    "base_id",
+                  ],
+                },
               },
             ],
           },
@@ -578,25 +591,9 @@ def make_config():
             "name": "list",
             "points": [
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "base_id",
-                      "orig": "base_id",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/meta/bases/{baseId}/tables",
-                "rename": {
-                  "param": {
-                    "baseId": "base_id",
-                  },
-                },
                 "segments": [
                   {
                     "lit": "meta",
@@ -611,21 +608,37 @@ def make_config():
                     "lit": "tables",
                   },
                 ],
-                "select": {
-                  "exist": [
-                    "base_id",
-                  ],
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body.tables`",
-                },
                 "parts": [
                   "meta",
                   "bases",
                   "{base_id}",
                   "tables",
                 ],
+                "rename": {
+                  "param": {
+                    "baseId": "base_id",
+                  },
+                },
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body.tables`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "base_id",
+                      "orig": "base_id",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
+                "select": {
+                  "exist": [
+                    "base_id",
+                  ],
+                },
               },
             ],
           },
@@ -633,7 +646,7 @@ def make_config():
         "relations": {
           "ancestors": [
             [
-              "bas",
+              "$.main.kit.entity.base",
             ],
           ],
         },

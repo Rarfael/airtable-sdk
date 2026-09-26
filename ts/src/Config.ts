@@ -24,12 +24,6 @@ const FEATURE_CLASS: Record<string, typeof BaseFeature> = {
 }
 
 
-// Per-feature plugin DEFINITIONS (voxgig/plugin `Definition` values), from
-// the model's active plugin groups. A feature that takes a `plugins` option
-// (secrets over sekreto) reads its own entry; a feature with no plugins has
-// none. Named imports above make each definition statically reachable, so
-// an SDK carries exactly the plugin modules its model selects — the same
-// leanness the old side-effect registry imports bought, without a registry.
 const FEATURE_PLUGINS: Record<string, any[]> = {
   
 }
@@ -40,7 +34,6 @@ class Config {
   makeFeature(this: any, fn: string) {
     const fc = FEATURE_CLASS[fn]
     const fi = new fc()
-    // TODO: errors etc
     return fi
   }
 
@@ -233,14 +226,17 @@ class Config {
       "fields": [
         {
           "name": "id",
+          "title": "Id",
           "type": "`$STRING`"
         },
         {
           "name": "name",
+          "title": "Name",
           "type": "`$STRING`"
         },
         {
           "name": "permissionLevel",
+          "title": "Permission Level",
           "type": "`$STRING`"
         }
       ],
@@ -255,7 +251,6 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {},
               "kind": "http",
               "method": "GET",
               "orig": "/meta/bases",
@@ -267,15 +262,17 @@ class Config {
                   "lit": "bases"
                 }
               ],
-              "select": {},
+              "parts": [
+                "meta",
+                "bases"
+              ],
+              "rename": {},
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body.bases`"
               },
-              "parts": [
-                "meta",
-                "bases"
-              ]
+              "args": {},
+              "select": {}
             }
           ]
         }
@@ -288,6 +285,7 @@ class Config {
       "fields": [
         {
           "name": "records",
+          "title": "Records",
           "type": "`$ARRAY`"
         }
       ],
@@ -298,33 +296,9 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "kind": "param",
-                    "name": "base_id",
-                    "orig": "base_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "param",
-                    "name": "table_id",
-                    "orig": "table_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/{baseId}/{tableId}",
-              "rename": {
-                "param": {
-                  "baseId": "base_id",
-                  "tableId": "table_id"
-                }
-              },
               "segments": [
                 {
                   "var": "base_id"
@@ -333,20 +307,44 @@ class Config {
                   "var": "table_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "base_id",
-                  "table_id"
-                ]
+              "parts": [
+                "{base_id}",
+                "{table_id}"
+              ],
+              "rename": {
+                "param": {
+                  "baseId": "base_id",
+                  "tableId": "table_id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "{base_id}",
-                "{table_id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "base_id",
+                    "orig": "base_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true
+                  },
+                  {
+                    "name": "table_id",
+                    "orig": "table_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "base_id",
+                  "table_id"
+                ]
+              }
             }
           ]
         }
@@ -359,6 +357,7 @@ class Config {
       "fields": [
         {
           "name": "id",
+          "title": "Id",
           "type": "`$STRING`"
         }
       ],
@@ -379,41 +378,9 @@ class Config {
           "name": "load",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "kind": "param",
-                    "name": "base_id",
-                    "orig": "base_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "param",
-                    "name": "record_id",
-                    "orig": "record_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "param",
-                    "name": "table_id",
-                    "orig": "table_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/{baseId}/{tableId}/{recordId}",
-              "rename": {
-                "param": {
-                  "baseId": "base_id",
-                  "recordId": "record_id",
-                  "tableId": "table_id"
-                }
-              },
               "segments": [
                 {
                   "var": "base_id"
@@ -425,22 +392,54 @@ class Config {
                   "var": "record_id"
                 }
               ],
+              "parts": [
+                "{base_id}",
+                "{table_id}",
+                "{record_id}"
+              ],
+              "rename": {
+                "param": {
+                  "baseId": "base_id",
+                  "recordId": "record_id",
+                  "tableId": "table_id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.fields`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "base_id",
+                    "orig": "base_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true
+                  },
+                  {
+                    "name": "record_id",
+                    "orig": "record_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true
+                  },
+                  {
+                    "name": "table_id",
+                    "orig": "table_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true
+                  }
+                ]
+              },
               "select": {
                 "exist": [
                   "base_id",
                   "record_id",
                   "table_id"
                 ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.fields`"
-              },
-              "parts": [
-                "{base_id}",
-                "{table_id}",
-                "{record_id}"
-              ]
+              }
             }
           ]
         }
@@ -453,14 +452,17 @@ class Config {
       "fields": [
         {
           "name": "createdTime",
+          "title": "Created Time",
           "type": "`$STRING`"
         },
         {
           "name": "fields",
+          "title": "Fields",
           "type": "`$OBJECT`"
         },
         {
           "name": "id",
+          "title": "Id",
           "type": "`$STRING`"
         }
       ],
@@ -475,33 +477,9 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "kind": "param",
-                    "name": "base_id",
-                    "orig": "base_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  },
-                  {
-                    "kind": "param",
-                    "name": "table_id",
-                    "orig": "table_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/{baseId}/{tableId}",
-              "rename": {
-                "param": {
-                  "baseId": "base_id",
-                  "tableId": "table_id"
-                }
-              },
               "segments": [
                 {
                   "var": "base_id"
@@ -510,20 +488,44 @@ class Config {
                   "var": "table_id"
                 }
               ],
-              "select": {
-                "exist": [
-                  "base_id",
-                  "table_id"
-                ]
+              "parts": [
+                "{base_id}",
+                "{table_id}"
+              ],
+              "rename": {
+                "param": {
+                  "baseId": "base_id",
+                  "tableId": "table_id"
+                }
               },
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body.records`"
               },
-              "parts": [
-                "{base_id}",
-                "{table_id}"
-              ]
+              "args": {
+                "params": [
+                  {
+                    "name": "base_id",
+                    "orig": "base_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true
+                  },
+                  {
+                    "name": "table_id",
+                    "orig": "table_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "base_id",
+                  "table_id"
+                ]
+              }
             }
           ]
         }
@@ -536,18 +538,22 @@ class Config {
       "fields": [
         {
           "name": "description",
+          "title": "Description",
           "type": "`$STRING`"
         },
         {
           "name": "id",
+          "title": "Id",
           "type": "`$STRING`"
         },
         {
           "name": "name",
+          "title": "Name",
           "type": "`$STRING`"
         },
         {
           "name": "primaryFieldId",
+          "title": "Primary Field Id",
           "type": "`$STRING`"
         }
       ],
@@ -562,25 +568,9 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "kind": "param",
-                    "name": "base_id",
-                    "orig": "base_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "POST",
               "orig": "/meta/bases/{baseId}/tables",
-              "rename": {
-                "param": {
-                  "baseId": "base_id"
-                }
-              },
               "segments": [
                 {
                   "lit": "meta"
@@ -595,21 +585,37 @@ class Config {
                   "lit": "tables"
                 }
               ],
-              "select": {
-                "exist": [
-                  "base_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
               "parts": [
                 "meta",
                 "bases",
                 "{base_id}",
                 "tables"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "baseId": "base_id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "base_id",
+                    "orig": "base_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "base_id"
+                ]
+              }
             }
           ]
         },
@@ -618,25 +624,9 @@ class Config {
           "name": "list",
           "points": [
             {
-              "args": {
-                "params": [
-                  {
-                    "kind": "param",
-                    "name": "base_id",
-                    "orig": "base_id",
-                    "reqd": true,
-                    "type": "`$STRING`"
-                  }
-                ]
-              },
               "kind": "http",
               "method": "GET",
               "orig": "/meta/bases/{baseId}/tables",
-              "rename": {
-                "param": {
-                  "baseId": "base_id"
-                }
-              },
               "segments": [
                 {
                   "lit": "meta"
@@ -651,21 +641,37 @@ class Config {
                   "lit": "tables"
                 }
               ],
-              "select": {
-                "exist": [
-                  "base_id"
-                ]
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.tables`"
-              },
               "parts": [
                 "meta",
                 "bases",
                 "{base_id}",
                 "tables"
-              ]
+              ],
+              "rename": {
+                "param": {
+                  "baseId": "base_id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.tables`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "base_id",
+                    "orig": "base_id",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "base_id"
+                ]
+              }
             }
           ]
         }
@@ -673,7 +679,7 @@ class Config {
       "relations": {
         "ancestors": [
           [
-            "bas"
+            "$.main.kit.entity.base"
           ]
         ]
       }

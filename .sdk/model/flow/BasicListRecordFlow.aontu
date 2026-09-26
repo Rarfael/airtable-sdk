@@ -1,0 +1,27 @@
+# BasicListRecordFlow
+
+main: kit: flow: BasicListRecordFlow:
+{
+  entity: "list_record",
+  kind: "basic",
+  name: "BasicListRecordFlow",
+  step: [
+    {
+      m: {
+        base_id: "base01",
+        table_id: "table01"
+      }
+
+      o: "list",
+      v: [
+        {
+          apply: "ItemExists",
+          def: {
+            ref: "list_record_ref01"
+          }
+        }
+      ]
+    }
+  ],
+  "key$": "BasicListRecordFlow"
+}

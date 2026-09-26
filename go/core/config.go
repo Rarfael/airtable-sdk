@@ -168,14 +168,17 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "id",
+						"title": "Id",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "name",
+						"title": "Name",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "permissionLevel",
+						"title": "Permission Level",
 						"type": "`$STRING`",
 					},
 				},
@@ -190,7 +193,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/meta/bases",
@@ -202,15 +204,17 @@ func MakeConfig() map[string]any {
 										"lit": "bases",
 									},
 								},
-								"select": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.bases`",
-								},
 								"parts": []any{
 									"meta",
 									"bases",
 								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.bases`",
+								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 						},
 					},
@@ -223,6 +227,7 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "records",
+						"title": "Records",
 						"type": "`$ARRAY`",
 					},
 				},
@@ -233,33 +238,9 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "base_id",
-											"orig": "base_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "param",
-											"name": "table_id",
-											"orig": "table_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/{baseId}/{tableId}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"baseId": "base_id",
-										"tableId": "table_id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"var": "base_id",
@@ -268,19 +249,43 @@ func MakeConfig() map[string]any {
 										"var": "table_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"base_id",
-										"table_id",
+								"parts": []any{
+									"{base_id}",
+									"{table_id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"baseId": "base_id",
+										"tableId": "table_id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"{base_id}",
-									"{table_id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "base_id",
+											"orig": "base_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+										map[string]any{
+											"name": "table_id",
+											"orig": "table_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"base_id",
+										"table_id",
+									},
 								},
 							},
 						},
@@ -294,6 +299,7 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "id",
+						"title": "Id",
 						"type": "`$STRING`",
 					},
 				},
@@ -314,41 +320,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "base_id",
-											"orig": "base_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "param",
-											"name": "record_id",
-											"orig": "record_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "param",
-											"name": "table_id",
-											"orig": "table_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/{baseId}/{tableId}/{recordId}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"baseId": "base_id",
-										"recordId": "record_id",
-										"tableId": "table_id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"var": "base_id",
@@ -360,21 +334,53 @@ func MakeConfig() map[string]any {
 										"var": "record_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"base_id",
-										"record_id",
-										"table_id",
+								"parts": []any{
+									"{base_id}",
+									"{table_id}",
+									"{record_id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"baseId": "base_id",
+										"recordId": "record_id",
+										"tableId": "table_id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.fields`",
 								},
-								"parts": []any{
-									"{base_id}",
-									"{table_id}",
-									"{record_id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "base_id",
+											"orig": "base_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+										map[string]any{
+											"name": "record_id",
+											"orig": "record_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+										map[string]any{
+											"name": "table_id",
+											"orig": "table_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"base_id",
+										"record_id",
+										"table_id",
+									},
 								},
 							},
 						},
@@ -388,14 +394,17 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "createdTime",
+						"title": "Created Time",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "fields",
+						"title": "Fields",
 						"type": "`$OBJECT`",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
 						"type": "`$STRING`",
 					},
 				},
@@ -410,33 +419,9 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "base_id",
-											"orig": "base_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "param",
-											"name": "table_id",
-											"orig": "table_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/{baseId}/{tableId}",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"baseId": "base_id",
-										"tableId": "table_id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"var": "base_id",
@@ -445,19 +430,43 @@ func MakeConfig() map[string]any {
 										"var": "table_id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"base_id",
-										"table_id",
+								"parts": []any{
+									"{base_id}",
+									"{table_id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"baseId": "base_id",
+										"tableId": "table_id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.records`",
 								},
-								"parts": []any{
-									"{base_id}",
-									"{table_id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "base_id",
+											"orig": "base_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+										map[string]any{
+											"name": "table_id",
+											"orig": "table_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"base_id",
+										"table_id",
+									},
 								},
 							},
 						},
@@ -471,18 +480,22 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "description",
+						"title": "Description",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "name",
+						"title": "Name",
 						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "primaryFieldId",
+						"title": "Primary Field Id",
 						"type": "`$STRING`",
 					},
 				},
@@ -497,25 +510,9 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "base_id",
-											"orig": "base_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/meta/bases/{baseId}/tables",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"baseId": "base_id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "meta",
@@ -530,20 +527,36 @@ func MakeConfig() map[string]any {
 										"lit": "tables",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"base_id",
+								"parts": []any{
+									"meta",
+									"bases",
+									"{base_id}",
+									"tables",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"baseId": "base_id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"meta",
-									"bases",
-									"{base_id}",
-									"tables",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "base_id",
+											"orig": "base_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"base_id",
+									},
 								},
 							},
 						},
@@ -553,25 +566,9 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "base_id",
-											"orig": "base_id",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/meta/bases/{baseId}/tables",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"baseId": "base_id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "meta",
@@ -586,20 +583,36 @@ func MakeConfig() map[string]any {
 										"lit": "tables",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"base_id",
+								"parts": []any{
+									"meta",
+									"bases",
+									"{base_id}",
+									"tables",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"baseId": "base_id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body.tables`",
 								},
-								"parts": []any{
-									"meta",
-									"bases",
-									"{base_id}",
-									"tables",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "base_id",
+											"orig": "base_id",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"base_id",
+									},
 								},
 							},
 						},
@@ -608,7 +621,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"bas",
+							"$.main.kit.entity.base",
 						},
 					},
 				},

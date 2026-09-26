@@ -1,0 +1,101 @@
+# Entity: get_record
+
+main: kit: entity: get_record: {
+
+  alias: field: {}
+
+  fields: {
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+    parts: [
+      "base_id"
+      "table_id"
+      "record_id"
+    ]
+    sep: "/"
+  }
+
+  name: "get_record"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /{baseId}/{tableId}/{recordId}"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "base_id"
+                or: "base_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "record_id"
+                or: "record_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "table_id"
+                or: "table_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/{baseId}/{tableId}/{recordId}"
+          q: {
+            exist: [
+              "base_id"
+              "record_id"
+              "table_id"
+            ]
+          }
+          r: {
+            param: {
+              baseId: "base_id"
+              recordId: "record_id"
+              tableId: "table_id"
+            }
+          }
+          s: [
+            {
+              var: "base_id"
+            }
+            {
+              var: "table_id"
+            }
+            {
+              var: "record_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.fields`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

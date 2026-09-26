@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BaseEntity = void 0;
 const AirtableEntityBase_1 = require("../AirtableEntityBase");
-// TODO: needs Entity superclass
 class BaseEntity extends AirtableEntityBase_1.AirtableEntityBase {
     constructor(client, entopts) {
         super(client, entopts);

@@ -1,0 +1,7 @@
+# Flows
+
+@"./BasicBaseFlow.aontu"
+@"./BasicCreateRecordFlow.aontu"
+@"./BasicGetRecordFlow.aontu"
+@"./BasicListRecordFlow.aontu"
+@"./BasicTableFlow.aontu"
